@@ -1,0 +1,21 @@
+Loaded Phase 10: N=203,789,913, num_bits=697,730 (0.2s)
+Propagated [0..80.382M) across 2,048 random masks in 2.34s!
+
+=== EXACT GF(2) RANK OF CLASSICAL CONTROLS vs 49,140-BIT INPUT MASK m ===
+  #0_anchor_169 Z_c (420)       : total=  420  m_only=  420  hmr=  0  const0=  0  EXACT_RANK= 420
+  #0_anchor_169 CZ_c (5040)     : total= 5040  m_only= 5040  hmr=  0  const0=  0  EXACT_RANK=2048
+  #0_anchor_169 CX_c (10080)    : total=10080  m_only=10080  hmr=  0  const0=  0  EXACT_RANK=2048
+  #0_anchor_169 ALL (169 T)     : total=15540  m_only=15540  hmr=  0  const0=  0  EXACT_RANK=2048
+  #1_11ccx_sel (11 T, GS2)      : total=  421  m_only=  421  hmr=  0  const0=  0  EXACT_RANK= 421
+  #2_11ccx_sel (11 T, GS2)      : total=  421  m_only=  421  hmr=  0  const0=  0  EXACT_RANK= 421
+  #1+#2 combined (22 T, GS2)    : total=  841  m_only=  841  hmr=  0  const0=  0  EXACT_RANK= 841
+  #7_scan52 CZ_c (52 T)         : total=  420  m_only=  420  hmr=  0  const0=  0  EXACT_RANK= 420
+  #9_scan29 CX_c (29 T)         : total= 5040  m_only= 5040  hmr=  0  const0=  0  EXACT_RANK=2048
+  #11_scan13 CZ_c (13 T)        : total=  421  m_only=  421  hmr=  0  const0=  0  EXACT_RANK= 421
+  #11_scan13 CX_c (13 T)        : total= 5040  m_only= 5040  hmr=  0  const0=  0  EXACT_RANK=2048
+  iter0_FULL (131 T) ALL        : total= 5462  m_only= 5462  hmr=  0  const0=  0  EXACT_RANK=2048
+  iter1_FULL (131 T) ALL        : total= 5462  m_only= 5462  hmr=  0  const0=  0  EXACT_RANK=2048
+  iter0+iter1 (262 T) ALL       : total=10922  m_only=10922  hmr=  0  const0=  0  EXACT_RANK=2048
+  iter0+1+2 (393 T) ALL         : total=16608  m_only=16608  hmr=  0  const0=  0  EXACT_RANK=2048
+
+Done in 21.9s!

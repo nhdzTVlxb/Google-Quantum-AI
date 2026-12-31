@@ -1,0 +1,6 @@
+[GPU-QUAD-FG] Loaded /content/fam25_643x_quad.txt (18->12), init_R=25, walkers=2048, max_plus=6, steps=4000, sec=90.0
+[GPU-QUAD-FG] DONE /content/fam25_643x_quad.txt: 25 -> 25 in 91.77s (flips=254.99M, 2.78 Mflips/s, pluses=80.88M)
+[GPU-QUAD-FG] Loaded /content/fam70_140x_quad.txt (36->24), init_R=70, walkers=1024, max_plus=6, steps=3000, sec=90.0
+[GPU-QUAD-FG] DONE /content/fam70_140x_quad.txt: 70 -> 70 in 93.30s (flips=42.67M, 0.46 Mflips/s, pluses=12.63M)
+[GPU-QUAD-FG] Loaded /content/fam99_179x_quad.txt (48->24), init_R=99, walkers=1024, max_plus=6, steps=2000, sec=90.0
+[GPU-QUAD-FG] DONE /content/fam99_179x_quad.txt: 99 -> 99 in 100.05s (flips=13.45M, 0.13 Mflips/s, pluses=2.94M)

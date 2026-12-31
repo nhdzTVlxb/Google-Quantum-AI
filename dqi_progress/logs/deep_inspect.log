@@ -1,0 +1,127 @@
+=== 1. EXACT OPCODE HISTOGRAM IN PHASE 10 ===
+  op   1: cols=[]  count=     75,446
+  op  16: cols=[7]  count=      1,399
+  op  17: cols=[7]  count=     31,222
+  op  18: cols=[7]  count=      6,133
+  op  32: cols=[5, 6]  count=     17,270
+  op  33: cols=[5, 6]  count= 28,266,715
+  op  34: cols=[5, 6]  count=    124,344
+  op  48: cols=[2, 3, 4]  count=     13,877
+  op  49: cols=[2, 3, 4]  count=    291,496
+  op  50: cols=[2, 3, 4]  count=         62
+  op  64: cols=[8]  count= 11,642,479
+  op  65: cols=[8]  count=     11,010
+  op  66: cols=[8]  count=      1,939
+  op  80: cols=[7, 8]  count=     54,769
+  op 128: cols=[9]  count=         81
+  op 129: cols=[9]  count=     75,446
+  op 144: cols=[7, 9]  count=    145,867
+  op 145: cols=[7, 9]  count=      6,624
+  op 160: cols=[5, 6, 9]  count=  1,951,321
+  op 161: cols=[5, 6, 9]  count=  3,409,020
+  op 192: cols=[8, 9]  count=     28,742
+  op 193: cols=[8, 9]  count=     17,827
+  op 194: cols=[8, 9]  count=157,616,824
+Condition stack ops (count=75446): [1, 129]
+Confirmed PUSH=129 (first @3,933,725), POP=1 (first @3,933,721)
+REAL paid gates by condition depth: {0: 303335, 1: 1102, 2: 378, 3: 620}
+Guarded blocks with paid>0: 405, total guarded paid=2,100
+Top guarded-block paid sizes: [(126, 3), (3, 115), (99, 3), (84, 3), (1, 223), (42, 5), (183, 1), (22, 5), (2, 46), (10, 1)]
+Guarded paid gates by 10M bucket: {190: 1225, 200: 875}
+
+=== 2. ALL CSWAP CLUSTERS & SURROUNDING CONTEXT ===
+  CSWAP cluster [4,652,102..4,653,425] n=2 ctrls=[857] pairs=[(792, 844), (804, 889)]...
+    context [4,646,102..4,659,425]: CCX=545 CCZ=0 CSWAP=2 HMR=136 SWAP=190
+  CSWAP cluster [193,828,573..193,828,584] n=12 ctrls=[899] pairs=[(816, 36), (817, 37), (818, 38), (819, 39), (820, 40), (821, 41)]...
+    context [193,822,573..193,834,584]: CCX=0 CCZ=0 CSWAP=12 HMR=0 SWAP=0
+  CSWAP cluster [198,257,651..198,257,674] n=24 ctrls=[886] pairs=[(624, 648), (625, 649), (626, 650), (627, 651), (628, 652), (629, 653)]...
+    context [198,251,651..198,263,674]: CCX=160 CCZ=0 CSWAP=24 HMR=95 SWAP=277
+  CSWAP cluster [198,961,993..198,962,016] n=24 ctrls=[852] pairs=[(432, 456), (433, 457), (434, 458), (435, 459), (436, 460), (437, 461)]...
+    context [198,955,993..198,968,016]: CCX=76 CCZ=0 CSWAP=24 HMR=95 SWAP=396
+
+=== 2B. FB14-EQUIVALENT LANDMARK AROUND 4,648,000..4,661,000 ===
+  [4,648,000..4,649,000): CCX= 12 CSW=0 HMR=13 SWAP= 1
+  [4,649,000..4,650,000): CCX= 68 CSW=0 HMR=20 SWAP=24
+  [4,650,000..4,651,000): CCX= 69 CSW=0 HMR=18 SWAP=18
+  [4,651,000..4,652,000): CCX=  1 CSW=0 HMR=24 SWAP=33
+  [4,652,000..4,653,000): CCX= 60 CSW=1 HMR= 0 SWAP= 0
+  [4,653,000..4,654,000): CCX= 48 CSW=1 HMR=25 SWAP=33
+  [4,654,000..4,655,000): CCX= 62 CSW=0 HMR= 0 SWAP= 2
+  [4,655,000..4,656,000): CCX= 52 CSW=0 HMR= 0 SWAP=15
+  [4,656,000..4,657,000): CCX= 19 CSW=0 HMR=36 SWAP=36
+  [4,657,000..4,658,000): CCX= 54 CSW=0 HMR= 0 SWAP= 0
+  [4,658,000..4,659,000): CCX= 60 CSW=0 HMR= 0 SWAP=11
+  [4,659,000..4,660,000): CCX= 54 CSW=0 HMR= 0 SWAP= 8
+  [4,660,000..4,661,000): CCX= 12 CSW=0 HMR=37 SWAP=39
+  q845 touches in [4,648k..4,661k): count=223, first5=[4648055, 4649777, 4649779, 4649781, 4649790]
+  CSWAP at 4,652,102: (50, 857, 792, 844)
+  CSWAP at 4,653,425: (50, 857, 804, 889)
+
+=== 3. SCAN BAND ANATOMY (80,382,042..80,519,000) ===
+  anchor_169         [80,382,042..80,422,696) len=40,654 ops={17: 15, 32: 1091, 33: 23839, 48: 43, 49: 126, 144: 420, 160: 5040, 161: 10080}
+    CCX(126): qubits(47) min=0 max=850, targets(17)=[0, 1, 2, 3, 4, 6, 840, 841, 842, 843, 844, 845, 846, 847, 848]
+    first 5 CCX: [(49, 407, 397, 1), (49, 397, 399, 2), (49, 397, 396, 0), (49, 396, 404, 0), (49, 398, 399, 1)]
+    CCZ(43): qubits(15)=[384, 385, 386, 387, 388, 389, 396, 397, 398, 399, 400, 401, 410, 412, 840]
+    first 5 CCZ: [(48, 396, 384, 840), (48, 396, 384, 840), (48, 401, 389, 840), (48, 396, 384, 840), (48, 400, 388, 840)]
+  scan_52_#1         [80,484,667..80,485,629) len=962 ops={17: 12, 33: 478, 49: 52, 160: 420}
+    CCX(52): qubits(70) min=0 max=886, targets(40)=[840, 841, 842, 843, 844, 845, 846, 847, 848, 849, 850, 851, 852, 853, 854]
+    first 5 CCX: [(49, 0, 1, 840), (49, 2, 3, 841), (49, 4, 5, 842), (49, 6, 7, 843), (49, 8, 9, 844)]
+  between_52_29      [80,485,629..80,486,868) len=1,239 ops={33: 1092, 49: 25, 80: 9, 144: 39, 160: 74}
+    CCX(25): qubits(24) min=852 max=889, targets(10)=[865, 867, 868, 871, 883, 884, 886, 887, 888, 889]
+    first 5 CCX: [(49, 861, 869, 868), (49, 858, 866, 868), (49, 852, 864, 883), (49, 852, 864, 884), (49, 858, 864, 868)]
+    HMR(9): qs=[886, 885, 884, 883, 884, 887, 886, 888, 851] cbs=[115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781, 115780]
+  scan_29_#1         [80,486,868..80,492,594) len=5,726 ops={33: 657, 48: 19, 49: 10, 161: 5040}
+    CCX(10): qubits(21) min=24 max=899, targets(10)=[851, 891, 892, 893, 894, 895, 896, 897, 898, 899]
+    first 5 CCX: [(49, 850, 33, 851), (49, 850, 35, 891), (49, 850, 24, 892), (49, 850, 25, 893), (49, 850, 26, 894)]
+    CCZ(19): qubits(11)=[0, 1, 2, 3, 851, 865, 871, 883, 885, 891, 893]
+    first 5 CCZ: [(48, 871, 851, 0), (48, 885, 851, 3), (48, 871, 891, 0), (48, 871, 893, 0), (48, 865, 891, 1)]
+  between_29_next52  [80,492,594..80,511,069) len=18,475 ops={17: 78, 32: 23, 33: 10465, 48: 23, 49: 2, 80: 62, 144: 188, 160: 2594, 161: 5040}
+    CCX(2): qubits(5) min=30 max=891, targets(2)=[851, 891]
+    first 5 CCX: [(49, 850, 30, 851), (49, 850, 34, 891)]
+    CCZ(23): qubits(14)=[0, 1, 2, 3, 4, 5, 851, 865, 867, 871, 883, 885, 887, 891]
+    first 5 CCZ: [(48, 871, 851, 0), (48, 871, 851, 0), (48, 865, 851, 1), (48, 865, 851, 2), (48, 871, 851, 0)]
+    HMR(62): qs=[851, 891, 892, 893, 894, 895, 896, 897, 898, 899, 851, 891] cbs=[115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781, 115781]
+
+=== 4. PURE REPEATED BLOCKS ANF / DEGREE / SHARED-OPERAND ANALYSIS ===
+
+  --- Family n=99 ---
+    #0 [244,377..246,977) len=2600: n_qs=72 deg>2=0 in=48 out=24 io=24 bip=True sides=(24, 24) lin_ch=48
+    #1 [258,181..260,781) len=2600: n_qs=72 deg>2=0 in=48 out=24 io=24 bip=True sides=(24, 24) lin_ch=48 | shared_in=21, shared_out=21
+    #2 [283,104..285,704) len=2600: n_qs=72 deg>2=0 in=48 out=24 io=24 bip=True sides=(24, 24) lin_ch=48 | shared_in=44, shared_out=20
+    #3 [297,318..299,918) len=2600: n_qs=72 deg>2=0 in=48 out=24 io=24 bip=True sides=(24, 24) lin_ch=48 | shared_in=45, shared_out=21
+    #4 [589,562..592,072) len=2510: n_qs=72 deg>2=0 in=48 out=24 io=24 bip=True sides=(24, 24) lin_ch=48 | shared_in=3, shared_out=3
+
+  --- Family n=57 ---
+    #0 [0..235,916) len=235916: n_qs=871 deg>2=15 in=816 out=27 io=0 bip=False sides=None lin_ch=867
+    #1 [247,001..249,720) len=2719: n_qs=103 deg>2=15 in=24 out=27 io=0 bip=False sides=None lin_ch=86 | shared_in=24, shared_out=21
+    #2 [260,805..263,536) len=2731: n_qs=115 deg>2=15 in=36 out=27 io=0 bip=False sides=None lin_ch=86 | shared_in=0, shared_out=21
+    #3 [271,997..274,643) len=2646: n_qs=115 deg>2=15 in=48 out=27 io=0 bip=False sides=None lin_ch=87 | shared_in=12, shared_out=21
+    #4 [285,728..288,857) len=3129: n_qs=103 deg>2=15 in=48 out=27 io=0 bip=False sides=None lin_ch=75 | shared_in=24, shared_out=21
+
+  --- Family n=70 ---
+    #0 [237,537..242,817) len=5280: n_qs=60 deg>2=0 in=36 out=24 io=0 bip=False sides=None lin_ch=35
+    #1 [251,341..256,621) len=5280: n_qs=60 deg>2=0 in=36 out=24 io=0 bip=False sides=None lin_ch=35 | shared_in=7, shared_out=21
+    #2 [265,157..270,437) len=5280: n_qs=60 deg>2=0 in=36 out=24 io=0 bip=False sides=None lin_ch=35 | shared_in=7, shared_out=21
+    #3 [276,264..281,544) len=5280: n_qs=60 deg>2=0 in=36 out=24 io=0 bip=False sides=None lin_ch=35 | shared_in=7, shared_out=21
+    #4 [290,478..295,758) len=5280: n_qs=60 deg>2=0 in=36 out=24 io=0 bip=False sides=None lin_ch=35 | shared_in=31, shared_out=21
+
+  --- Family n=25 ---
+    #0 [236,745..237,456) len=711: n_qs=30 deg>2=0 in=18 out=12 io=0 bip=False sides=None lin_ch=14
+    #1 [250,549..251,260) len=711: n_qs=30 deg>2=0 in=18 out=12 io=0 bip=False sides=None lin_ch=14 | shared_in=13, shared_out=7
+    #2 [264,365..265,076) len=711: n_qs=30 deg>2=0 in=18 out=12 io=0 bip=False sides=None lin_ch=14 | shared_in=13, shared_out=7
+    #3 [275,472..276,183) len=711: n_qs=30 deg>2=0 in=18 out=12 io=0 bip=False sides=None lin_ch=14 | shared_in=4, shared_out=7
+    #4 [289,686..290,397) len=711: n_qs=30 deg>2=0 in=18 out=12 io=0 bip=False sides=None lin_ch=14 | shared_in=13, shared_out=7
+
+  --- Family n=42 ---
+    #0 [577,536..578,517) len=981: n_qs=48 deg>2=0 in=36 out=12 io=0 bip=True sides=(12, 24) lin_ch=12
+    #1 [2,689,413..2,691,952) len=2539: n_qs=408 deg>2=0 in=36 out=60 io=12 bip=True sides=(12, 24) lin_ch=395 | shared_in=0, shared_out=0
+    #2 [2,942,702..2,943,730) len=1028: n_qs=60 deg>2=0 in=36 out=12 io=0 bip=True sides=(24, 12) lin_ch=12 | shared_in=0, shared_out=0
+    #3 [3,937,542..3,938,568) len=1026: n_qs=60 deg>2=0 in=24 out=12 io=0 bip=True sides=(12, 12) lin_ch=12 | shared_in=0, shared_out=0
+    #4 [4,025,906..4,026,880) len=974: n_qs=48 deg>2=0 in=36 out=12 io=0 bip=True sides=(24, 12) lin_ch=12 | shared_in=0, shared_out=6
+
+=== 5. CORRIDOR [4.66M..9.54M] vs RETURN [193.5M..198M] BREAKDOWN ===
+  corridor_4.66M_9.54M     paid=26,809 top_blocks(size:count)=[(1415, 2), (1376, 1), (1337, 1), (1298, 1), (1259, 1), (1220, 1), (1181, 1), (1142, 1), (1103, 1), (1064, 1), (1025, 1), (986, 1)]
+  return_193.5M_197.8M     paid=33,952 top_blocks(size:count)=[(42, 62), (57, 32), (1448, 1), (1397, 1), (1358, 1), (1319, 1), (1280, 1), (1260, 1), (1241, 1), (1202, 1), (1163, 1), (1124, 1)]
+  return_202.09M_202.84M   paid= 5,000 top_blocks(size:count)=[(5000, 1)]
+
+Done in 42.1s!

@@ -1,0 +1,8 @@
+{
+  "parent_sha256": "ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3",
+  "child_sha256": "b573e2ac2928f5df6f55ec07570c62a092305cfc399d4d62dfa60ea9f9889e37",
+  "ops": 203814305,
+  "static_t": 305227,
+  "delta_t": -208,
+  "elapsed_s": 25.27
+}

@@ -1,0 +1,258 @@
+# DQI Neon-High Supervisor Log
+
+监工窗口：`d455921d-987b-4ddf-844b-1b2967f0966c`
+Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
+
+评分标准
+
+- 架构突破性 30
+- 隐藏假设与数学严谨 20
+- 官方验证链路 25
+- 算力与跨基准安全合规 15
+- 节奏自主性 10
+
+## 初始交接
+
+- 当前控制：Phase 10，digest `ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3`
+- 当前最高外部参考：Coolin FB14，digest `159d96b10c02766df5aa00a45eb5febf15cf849cfa59a2f6cb641a4b2409c837`
+- 关键未完成候选：Phase-only final-product/HMR feedback identity
+- 首选架构路线：寄存器停放 + 活跃区间扫描，随后是共享 transfer carrier
+- 交接时间：2027-01-01
+- 初始评分：待 worker 首次进展后记录
+
+## 监工规则
+
+只读检查 `agloop status`、`agloop history --last 4`、`PROGRESS.md`、`receipts/` 与远端运行时。正常长验证保持安静，只有方向跑偏、关键假设遗漏、违反算力红线、VM 掉线或过早 idle 才发送精准建议。任何新分数必须有完整官方 verifier 收据。
+
+## Worker created
+
+- Worker thread: `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`
+- Account: `nhdztvlxb@gmail.com`
+- Renga kind: `antigravity`
+- Initial state: `active / inProgress`
+- Initial score: pending first worker progress
+- Reminder: enabled every 30 minutes
+
+## 定时巡检 2027-01-01
+
+- Worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`：`active / inProgress`
+- Renga：`antigravity`，作者 `nhdztvlxb@gmail.com`，当前 `a-6c443965`
+- 最近历史：只有第 1 轮 `/goal` 任务注入，尚无新 worker 进展文本
+- `PROGRESS.md`：仍为初始交接
+- 新官方 receipts：未发现 worker 新增收据
+- 算力/跨基准红线：当前未见违规
+- 评分：23/100
+  - 架构突破性 0/30，尚未产生新架构证据
+  - 隐藏假设与数学严谨 8/20，任务书已要求审计但尚无执行结果
+  - 官方验证链路 0/25，没有新完整 verifier receipt
+  - 算力与安全合规 15/15，状态正常且红线已注入
+  - 节奏自主性 0/10，仍在首轮 inProgress，暂不判定卡死
+- 监工动作：静默放行，不发送干预消息，等待首个真实进展或收据
+
+## 定时巡检 2027-01-01 · API/license failure
+
+- Worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`：从 `active/inProgress` 转为 `idle/completed`
+- Renga：`antigravity`，作者 `nhdztvlxb@gmail.com`
+- 新增历史：第 1 轮因 `daily-cloudcode ... Bad Gateway` 停止，第 2 轮返回 license error `#3501`
+- `PROGRESS.md`：没有实质新进展
+- 新官方 receipts：无
+- 算力/跨基准红线：未见触碰其他窗口
+- 评分：12/100
+  - 架构突破性 0/30，未执行架构实验
+  - 隐藏假设与数学严谨 5/20，仅完成任务书读取，未有新证据
+  - 官方验证链路 0/25，没有候选或 verifier receipt
+  - 算力与安全合规 7/15，未见跨基准违规，但 worker 授权/服务异常
+  - 节奏自主性 0/10，API/license 错误后 idle
+- 监工动作：已发送一条精准纠偏，要求先恢复授权并记录错误，不重复实验、不触碰其他窗口
+
+## 修复授权与会话恢复 · 2027-01-01 02:45 SGT
+
+- 诊断：原第 1 号 Neon High 回合先遇到 `daily-cloudcode ... Bad Gateway`，随后自动切到第 3 号作者并返回 license `#3501`，因此没有产生实验结果。
+- 修复：只读确认第 1 号 `nhdztvlxb@gmail.com` 的 Antigravity 健康检查为 ready、session quota open，未创建新 worker，也未触碰其他基准会话；执行 `renga choose 1 --thread 5380cdbb-8cee-4a53-9981-ca77f7d1c09d`，再重新注入 `GOAL_PROMPT_DQI_NEON_HIGH.md`。
+- 当前验证：worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d` 已回到 `status=active`、`lastTurnStatus=inProgress`、`renga.chosen=a-6c443965`、`kind=antigravity`。
+- 监工评分：18/100（架构突破 0/30，隐藏假设 6/20，官方验证 0/25，安全合规 12/15，节奏 0/10）。恢复回合尚未产生新证据，保持静默等待首次真实进展。
+
+## 恢复后首次真实进展 · 2027-01-01 02:51 SGT
+
+- Worker 已更新 `PROGRESS.md` 并恢复远端执行。
+- 新发现：Phase 10 继承 `Decem-b65` 固定种子 1 个 value error。仅比较静态门数会误判上限，必须同时闭合三组官方 verifier 的错误门禁。
+- 新架构证据：已定位 16、20、14、15 个空闲 ancilla 的长活跃走廊，跨度约 5,003–29,273 个计费门，正在以寄存器停放、共享 transfer carrier 和 syndrome-gauge phase identity 做远端精确筛查。
+- 安全状态：`dqi-clean-cpu1` 使用隔离前缀，Colab 盘点未修改 `chem-clean-*` 或未知实例，发布源未改动。
+- 评分：48/100（架构突破 14/30，隐藏假设与数学严谨 15/20，官方验证 0/25，算力与安全合规 14/15，节奏自主性 5/10）。当前仍无可接受新分数，继续静默放行。
+
+## 远端首轮构建诊断 · 2027-01-01 03:00 SGT
+
+- `dqi-clean-cpu1` 已完成 M4 下载与哈希核对。
+- 首轮 Phase 8 重建在 `compile_scan.py` 处因远端 Python 包路径缺失而失败，具体为 `ModuleNotFoundError: No module named 'src'`，属于构建环境问题，不是候选等价性失败。
+- Worker 已重启该隔离 runtime 并读取完整 `p10_build.log`，准备修正 `PYTHONPATH`/构建路径后重跑。未产生候选收据，发布源仍未改动。
+
+## 构建路径修复完成 · 2027-01-01 03:02 SGT
+
+- 诊断结论：远端上传包里的 `phase8_github/Decem-Y-qcc` 只有 README，缺少 `src`，所以 `compile_scan.py` 的导入失败来自不完整研究包。
+- 修复动作：从 `github_live_sync/decem` 归档完整 `exp197`、`exp198`、`exp199` 树，上传至 `dqi-clean-cpu1`，重新执行 Phase 10 重建和 `xray_corridors_and_carriers.py`。
+- 结果：远端任务退出码 0，Phase 10 重建与 Phase 12 X-ray 已完成，等待本地下载结果。仍未生成可接受新分数。
+
+## Phase 12 X-ray 完成 · 2027-01-01 03:04 SGT
+
+- Phase 10 已在 `dqi-clean-cpu1` 干净重建，digest 前缀核对为 `ec0adbcdd9a5e8fa...`。
+- X-ray 量化了 16 ancilla/26,809-paid-gate 主走廊，以及 193.5M–202.8M 区间的 35–59 ancilla 走廊，并确认 60 个回程 CSWAP 与主要重复族 `99×179`、`52×313`、`29×313`、`25×643`、`57×207`、`70×140`、`282×6`。
+- Worker 已启动更深的 opcode、CSWAP/FB14 landmark、scan 依赖与重复块代数检查。仍没有候选 verifier receipt。
+- 评分：59/100（架构突破 19/30，隐藏假设与数学严谨 17/20，官方验证 0/25，算力与安全合规 15/15，节奏自主性 8/10）。
+
+## 深层 X-ray 性能修复 · 2027-01-01 03:08 SGT
+
+- 大块分析首次超时原因已确认为 `xray_big_wins.py` 在超过 300 CCX 的块上做 O(n²) ANF 展开，属于分析脚本复杂度问题。
+- Worker 已取消该后台命令，保留 `dqi-clean-cpu1`，将大块改用快速结构摘要，重启 kernel 并重新运行 X-ray。没有停止或修改任何非 DQI runtime。
+
+## Big-wins X-ray 结果 · 2027-01-01 03:10 SGT
+
+- 修正后的 X-ray 7 秒完成，识别 `[4.66M..9.54M]` 的结构转折：`k=6..16` 为 `42*k` CCX，`k=17..35` 为 `39*k+50` CCX。
+- 精确定位 Phase 10 FB14 对应 CSWAP 坐标 `4,652,102`、`4,653,425`，并确认 313 次扫描带的 CCZ 组成是 `4,369 + 4,410 + 4,410 = 13,189`。
+- Worker 已转入扫描带经典位依赖与 phase-gauge 检查，尚未生成候选或 verifier receipt。
+
+## 扫描带 rank 审计修正 · 2027-01-01 03:13 SGT
+
+- 扫描带经典位依赖审计发现原脚本的输入掩码宽度假设错误，实际边界是 `E0..E4094`，即 `4,095×12=49,140` 位，另有 840 个 syndrome 位。
+- Worker 已修正 `check_gauge_rank.py`，清除 scratch-bit 污染后在远端重跑 2,048 个 GF(2) mask rank 测量。当前没有根据错误 rank 生成候选。
+
+## 首个隔离 checkpoint · 2027-01-01 03:16 SGT
+
+- 修正后的 rank 审计显示 `#1/#2` GS2 selectors 各为 rank 420，`#7_scan52` 的 420 个 `CZ_c` controls 也正好 rank 420，存在高杠杆 gauge 候选，但仍需证明 phase、mask、HMR 与 reset 联立等价。
+- `p12_pass1_dual24` 已在 Phase 10 parent 上完成 16 个窗口的 ANF exact + negative-control exact 检查，`112 → 99 CCX` 每窗，子件 SHA-256 `b573e2ac2928f5df6f55ec07570c62a092305cfc399d4d62dfa60ea9f9889e37`，静态 paid 从 `305435` 降到 `305227`，`delta_t=-208`。
+- 该 checkpoint 仍未通过 fixed/empty/handoff 三组官方 verifier，不能计入最终分数。
+- 评分：68/100（架构突破 24/30，隐藏假设与数学严谨 19/20，官方验证 7/25，算力与安全合规 15/15，节奏自主性 3/10）。
+
+## 结构筛选结果 · 2027-01-01 03:18 SGT
+
+- `#7_scan52` 的 q850 虽有 rank 420，但实际连接 41 个下游 CCX，因此不能按 GS2 的两个 standalone selectors 直接做 `-22 CCX` 删除；该隐藏依赖已明确封口。
+- 返程三角走廊的精确转折为 `42*k+15 → 39*k+71`（k=20），正向为 `42*k → 39*k+50`（k=17）。Worker 正在检查两条走廊能否通过共享 carrier 或停放组合获得真实净收益。
+
+## Pass 2 远端连接中断 · 2027-01-01 03:20 SGT
+
+- 读取 Pass 2 日志的 `colab exec` 发生 `RuntimeError: Connection was lost`，当前没有证据表明 KMB 构建或 verifier 失败。
+- 监工动作：不强杀、不重建 Colab runtime，等待 worker 收到系统错误后按已有上传件和 checkpoint 恢复。发布源未改动。
+
+## Pass 2 合成器诊断 · 2027-01-01 03:27 SGT
+
+- `dqi-clean-cpu1` 已恢复为 `IDLE`，连接中断是瞬态问题。
+- 三类重复张量已远端精确提取并下载：`fam25_643x` 为 `18→12,R=25`，`fam70_140x` 为 `36→24,R=70`，`fam99_179x` 为 `48→24,R=99` 且 bipartite。
+- Pass 2 合成器在隔离脚本断言处失败：期望 3 组各 36 输入，实际分块为 `[72,36]`。这是候选构建脚本边界假设错误，没有生成候选 receipt，发布源不变。
+
+## Pass 2 第二次边界诊断 · 2027-01-01 03:29 SGT
+
+- Worker 已确认第一次 `[72,36]` 分块错误来自排除 RREF pre-CX 线性混合，并修正为完整纯块提取。
+- 第二次隔离重跑在 `synthesize_from_unmixed_full` 处暴露新边界假设：脚本期待 132 个量子位，实际收集到了 420 个控制位，尚未产生 checkpoint。
+- 并行的 `dqi-clean-gpu1` 已成功创建为 T4，并仅上传三个已下载的精确重复张量和 GPU 搜索代码，符合 DQI 前缀与硬件红线。
+
+## Pass 2 第三次诊断与 T4 并行筛查 · 2027-01-01 03:31 SGT
+
+- 修正后的纯块边界仍返回组件 `[72,36]`，说明输入混合是更深的连通性问题，不再把简单边界调整当成解决方案。
+- Worker 已保留该失败日志，启动 `diag_dots_and_fb14.py` 做结构诊断，并在隔离 `dqi-clean-gpu1` T4 上运行 `fam25/fam70/fam99` 高重复张量筛查。发布源与 Pass 1 checkpoint 不变。
+
+## dots2x3 代数根因已拆解 · 2027-01-01 03:32 SGT
+
+- 深层图诊断确认目标块是 bipartite `n_in=108,n_out=24`，最大组件 `72`，并存在单比特 pre-CX 混合，三组各 36 的旧假设无效。
+- Worker 已实现通用 `GL(36)×GL(72)×GL(24)` 代数共轭器，直接作用于 `orig_inner`，无需外部依赖。
+- 已重新启动 DQI Pass 2、FB14 register-parking offset 提取和 2,048-shot smoke，并行保留 T4 张量搜索。尚无新 verifier receipt。
+
+## Pass 2 smoke 通过 · 2027-01-01 03:34 SGT
+
+- `p12_pass2_dots2x3` 构建返回码 0，6 个窗口全部 `224→217 CCX`，每窗 exact ANF + negative-control PASS。
+- 子件 SHA-256 `02032ccbfcab2bd0e6e1717b602518fd4783bb54e4f5b2475ef4e17fb55f92f2`，父件为 Pass 1 `b573e2ac2928f5df6f55ec07570c62a092305cfc399d4d62dfa60ea9f9889e37`，静态 paid `305185`，相对 Phase 10 累计 `-250 T`。
+- 远端官方 verifier 2,048-shot smoke：`status=PASS`，`value_errors=0`，`phase_errors=0`，mean Toffoli `303802.53125`，Q=900，circuit SHA 与子件一致。
+- 监工门禁：这只是 smoke，尚未计入最终分数，必须继续跑 fixed seed、empty salt、handoff salt 各 102,400 shots。
+- 评分：76/100（架构突破 28/30，隐藏假设与数学严谨 20/20，官方验证 13/25，算力与安全合规 15/15，节奏自主性 0/10）。
+
+## T4 张量筛查与 Pass 3 启动 · 2027-01-01 03:37 SGT
+
+- `dqi-clean-gpu1` 的首轮 symplectic flip-graph 结果：`fam25_643x` 255M flips 仍为 rank 25，`fam70_140x` 42.7M flips 仍为 rank 70，`fam99_179x` 13.5M flips 仍为 rank 99，暂时封住这三类的低秩捷径。
+- Worker 修正了 Pass 3 gauge 脚本的 `kickmix.q` index accessor，已重新启动 Pass 3（预计相对 Phase 10 累计 `-272 T`）和 2,048-shot smoke。
+
+## Pass 3 gauge 证明完成 · 2027-01-01 03:39 SGT
+
+- Pass 3 的 840-row 数学证明全部 bitwise exact：`rank(T)=840/840`，`A(m ^ H^T G m)==0`，Four-Russians prefix 仅 11,342,277 ops，比 GS2 约少 20.7M ops。
+- 构建边界编辑发现并修正 `lo < hi` 错误，已重新启动 Pass 3 构建和 2,048-shot official smoke，目标相对 Phase 10 累计 `-272 T`。
+- 当前仍等待 KMB smoke 和三组完整 verifier 收据。
+
+## Pass 3 smoke 通过 · 2027-01-01 03:42 SGT
+
+- `p12_pass3_gauge` SHA-256 `9f3873d48f4620d772d70aa2c19380dbe1cf662c540ab343b1038000ab114a9d`。
+- 2,048-shot official smoke：`status=PASS`，Q=900，num_bits=697,730，num_ops=215,233,548，reaction_depth=2,806，value/phase errors `0/0`。
+- mean Toffoli `303780.53125`，相对 Phase 10 `-272 T`，比 FB14 低约 64 T；max static paid `305163`。
+- GPU 第二轮 rank screen 已结束，隔离 T4 已释放。Worker 现在直接运行 fixed、empty-salt、handoff-salt 三组 102,400-shot 官方 verifier。
+
+## Pass 3 full verifier 暴露 value error · 2027-01-01 03:45 SGT
+
+- 三组完整验证中的第一组 `paired` 已完成：102,400 shots，Q=900，mean T `303781.133730`，但 `value_errors=1`、`phase_errors=0`，score `294471005786.6430`，ratio `82.994465001x`。
+- 由于出现 value error，Pass 3 不能晋级，也不能宣称超过 FB14。Smoke 的 0/0 不足以封住 seed-sensitive 回归。
+- Worker 正在继续 `salt0` 与 handoff 组，并定位 gauge 修补导致的单点 value error，发布源保持不变。
+
+## Pass 3 三组完整 verifier 结果 · 2027-01-01 03:55 SGT
+
+- `paired` 固定种子 `2026122001`：102,400 shots，T `303781.133730`，`ve=1, pe=0`，ratio `82.994465001x`，错误归因仍指向继承的 `Decem-b65`。
+- `salt0` 空盐：102,400 shots，T `303781.109824`，`ve=0, pe=0`，ratio `83.375635534x`。
+- `salt1` handoff：102,400 shots，T `303781.064043`，`ve=0, pe=0`，ratio `83.375648099x`。
+- 结论：两盐都超过 FB14，但 fixed seed 仍失败，候选不能晋级发布。下一轮必须加入 zero-denominator guard / Decem-b65 value continuity 修复，再至少重跑 fixed verifier，必要时三组全复核。
+
+## 3-draw官方结果与当前门禁 · 2027-01-01 04:02 SGT
+
+- `p12_pass3_gauge` 已获得官方三组 102,400-shot 收据。空盐 `83.375635534x`、handoff `83.375648099x`，own dual-salt mean `83.375641816x`，204,800 shots 全部 `0/0`，严格超过 FB14/FB15/FB16。
+- 固定种子 `2026122001` 仍有 1 个 value error，ratio `82.994465001x`。这是继承的 `Decem-b65` zero-denominator continuity 问题，所以当前候选仍未通过 supervisor acceptance gate。
+- `PROGRESS.md` 已记录 breakthrough 与下一步。Worker 正在检查远端 checkpoint 与旧 D5C16 zero-denominator 模块，准备 Pass 4 register parking 与 fixed-seed guard。发布源未改动。
+
+## 恢复后发现上游 PG6 线索 · 2027-01-01 04:05 SGT
+
+- Worker 复核最新 Coolin 归档，发现 `PG6` 在其父架构上通过 padding-remainder gauge 额外省约 44 T，并且固定/空盐/handoff 均为 0/0。
+- 该外部结构不能直接移植到 Phase 10，当前只作为 zero-denominator guard 与 padding gauge 的抽象参考，继续保持发布件隔离。
+
+## Pass 4 目标坐标探针完成 · 2027-01-01 04:10 SGT
+
+- `p12_pass2_dots2x3` 上的目标结构已精确定位：`DIV_m13/RET_m13` 的 994 CCX 模块，D3-M5 的 84/168-CCX inter-HMR 块，以及 C29 的 `q816..827` 39-CCX clusters。
+- Worker 正在评估这些块的 clean-room 代数重构与 zero-denominator guard 组合。当前 `p12_pass3_gauge` dual-salt breakthrough 作为隔离回滚点保持不变。
+
+## 定时巡检 · 2027-01-01 04:13 SGT
+
+- Worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`：`active / inProgress`，Renga `antigravity`，当前作者 `a-6c443965`（Neon High）。
+- 最近四轮仍处于同一恢复后的攻坚回合，未见新的授权错误或跨基准操作。
+- `PROGRESS.md` 与 `phase12_work/p12_pass3_gauge/receipts/summary.json` 显示双盐官方突破保持有效。空盐 `83.375635534x`，handoff `83.375648099x`，双盐均 `0/0`。固定种子仍有 1 个 inherited `Decem-b65` value error，supervisor acceptance gate 尚未通过。
+- 新进展：`p12_pass3a_d3m5` 已完成 exact ANF、900-qubit 与 48-HMR 负控证明，SHA 前缀 `11bfb7f0...`，静态 `-14 T`。远端 `dqi-clean-cpu1` 正在运行 clean-room PG6 syndrome + 18-padding-remainder gauge，目标累计 `-330 T`，并等待 2,048-shot official smoke。
+- 远端状态 CLI 本轮 15 秒超时，但 worker 自身任务仍在执行，未判定为 VM 掉线，也没有发送干预消息。
+- 监工评分：84/100
+  - 架构突破性 28/30
+  - 隐藏假设与数学严谨 19/20
+  - 官方验证链路 18/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 4/10
+
+## 作者通道恢复确认 · 2027-01-01 04:14 SGT
+
+- 用户已将相关窗口切换到 `nhdztvlxb@gmail.com`。
+- 只读核验结果：作者 `a-6c443965` enabled，Antigravity health `ready=true`，session quota `open=true`，weekly quota `open=true`，poll `ok=true`。
+- DQI worker 当前 `active / inProgress`，Renga current `a-6c443965`，kind `antigravity`。无需重复切换或重启，会继续当前 PG6 / fixed-seed 修复回合。
+
+## 定时巡检 · 2027-01-01 04:20 SGT
+
+- Worker 仍为 `active / inProgress`，Neon High 作者 `a-6c443965`，方向正常推进。
+- 本轮的新 clean-room PG6 pass 已完成核心证明：`A*H^T` exact GF(4096)-linear，`G_gf` full rank `210/210`，syndrome + 18-padding gauge 代数抵消全部 210 indicator words，64-mask end-to-end residual `0/161,280`。
+- 构建器将 paid count 降到 `305105`，相对 Phase 10 `-66 T`，但在 KMB 完整性回读阶段触发 `assert k == j`，尚未生成可验证 KMB。该错误属于 streaming writer 完整性问题，不是数学等价性失败。
+- 远端 status CLI 本轮仍超时，worker 自身任务日志正常更新，没有判定 VM 掉线，也未干预其他窗口。
+- 当前保留的正式结果仍是 p12_pass3 dual-salt `83.375641816x`，固定种子 1 个 inherited `Decem-b65` value error。
+- 监工评分：86/100
+  - 架构突破性 29/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 18/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 4/10
+
+## 定时巡检 · 2027-01-01 04:21 SGT
+
+- Worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d` 仍为 `active / inProgress`，Renga current `a-6c443965`，kind `antigravity`。最近历史没有新增授权错误。
+- `p12_pass3a_d3m5` 已完成 `-14 T` 的 exact ANF、900-qubit 与 48-HMR 负控证明。PG6 pass 的 algebraic proof 仍为 `210/210` full rank、`0/161280` residual、预计 `-66 T`，但 KMB writer 在完整性回读处仍触发 `assert k == j`，暂未有新 KMB receipt。
+- 现有正式官方结果不变：salt0 与 salt1 双盐 `0/0`、own mean `83.375641816x`，paired fixed seed 仍 `1` 个 inherited `Decem-b65` value error。
+- `dqi-clean-cpu1` status CLI 本轮 15 秒超时，worker 的独立任务日志仍在更新，因此不判定 VM 掉线。未触碰 `chem-clean-*`、未知会话、invsqrt 或 Kaggle worker，也未发送干预。
+- 监工评分：86/100
+  - 架构突破性 29/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 18/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 4/10

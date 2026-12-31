@@ -1,0 +1,8 @@
+{
+  "parent_sha256": "b573e2ac2928f5df6f55ec07570c62a092305cfc399d4d62dfa60ea9f9889e37",
+  "child_sha256": "02032ccbfcab2bd0e6e1717b602518fd4783bb54e4f5b2475ef4e17fb55f92f2",
+  "ops": 203892203,
+  "static_paid": 305185,
+  "delta_t": -42,
+  "elapsed_s": 18.83
+}

@@ -1,0 +1,8 @@
+[GPU-KM-v5] Loaded /content/dots2x3_gf8_R31_std.txt (9x18x6), init_rank=31, walkers=2048, max_plus=8, walk_len=4000, sec=60
+[GPU-KM-v5] DONE /content/dots2x3_gf8_R31_std.txt: 31 -> 31 (pool=2) in 60.2331s (REAL flips=3248.72M, 53.9358 Mflips/s, pluses=522.584M)
+[GPU-QUAD-FG] Loaded /content/crown_39.txt (24->12), init_R=39, walkers=2048, max_plus=6, steps=4000, sec=60.0
+[GPU-QUAD-FG] DONE /content/crown_39.txt: 39 -> 39 in 64.03s (flips=71.92M, 1.12 Mflips/s, pluses=26.39M)
+[GPU-QUAD-FG] Loaded /content/fiber_52.txt (24->24), init_R=52, walkers=2048, max_plus=6, steps=4000, sec=45.0
+[GPU-QUAD-FG] DONE /content/fiber_52.txt: 52 -> 52 in 52.63s (flips=36.95M, 0.70 Mflips/s, pluses=12.20M)
+[GPU-QUAD-FG] Loaded /content/chorus_54.txt (24->24), init_R=54, walkers=2048, max_plus=6, steps=4000, sec=45.0
+[GPU-QUAD-FG] DONE /content/chorus_54.txt: 54 -> 54 in 49.36s (flips=29.93M, 0.61 Mflips/s, pluses=11.03M)

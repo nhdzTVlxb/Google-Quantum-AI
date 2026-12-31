@@ -1,0 +1,8 @@
+*.kmb
+*.kmb.gz
+*.tar
+*.tar.gz
+*.so
+*.o
+*.cu
+.DS_Store
