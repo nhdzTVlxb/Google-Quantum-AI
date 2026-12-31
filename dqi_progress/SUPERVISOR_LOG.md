@@ -270,3 +270,10 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - CPU lane 已推进到 `p12_pass5_superstack`，包含 D3-M5、C29、register parking 和 PG6。当前 smoke 把剩余问题定位在 Kummer B6 deferred-phase repayment，worker 正在做精确修补。
 - GPU lane 已排队到当前 worker 回合结束后启动，独立使用 `dqi-clean-gpu1` T4，目标是 D3-M5、RET_m13、C29、fifth_15 等未重复高价值结构。
 - GitHub 镜像分支 `nhdzTVlxb/Google-Quantum-AI:dqi-supervisor-20270101` 已推送。已改用 LaunchAgent `com.nhdztvlxb.dqi-progress-sync`，Python daemon 每 60 秒同步 progress、supervisor log、轻量脚本、日志和 JSON 收据，明确排除 KMB/GZ/大二进制。
+
+## CPU lane superstack smoke · 2027-01-01 04:38 SGT
+
+- `p12_pass5_superstack` 已构建并通过 2,048-shot official smoke，SHA 前缀 `a95995d0...`，Q=900，C=697,730，num_ops=220,207,083，max static paid `305058`，相对 Phase 10 `-377 T`。
+- Smoke `0/0`，mean Toffoli `303676.6118`，比 Coolin PG6 低约 43.3 T。完整 102,400-shot salt0 正在 `dqi-clean-cpu1` 运行。
+- GPU lane 仍排队于当前 CPU verifier 回合结束后启动，避免打断长验证。
+- GitHub sync daemon 已通过 LaunchAgent 运行，进度分支持续更新。
