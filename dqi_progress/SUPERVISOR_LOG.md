@@ -256,3 +256,11 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 18/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 4/10
+
+## 并行 CPU/GPU 与 GitHub 同步已安排 · 2027-01-01 04:24 SGT
+
+- 用户授权并行使用 DQI CPU 与 GPU Colab。已向 Neon High worker 排队两个隔离 lane。
+- Lane A 保持 `dqi-clean-cpu1`，优先修复 PG6 KMB writer `assert k==j`，再跑 smoke 和完整 verifier。
+- Lane B 使用独立 `dqi-clean-gpu1` T4，优先筛查 D3-M5、RET_m13、C29、fifth_15 等尚未闭合目标，独立保存日志与统计，避免重复已完成 rank screen。
+- 已创建并推送 GitHub 镜像分支 `nhdzTVlxb/Google-Quantum-AI:dqi-supervisor-20270101`。本地 watcher PID `26918` 每 60 秒同步 `PROGRESS.md`、`SUPERVISOR_LOG.md`、轻量脚本、日志和 JSON 收据，明确排除 KMB/GZ/大二进制。
+- 跨基准安全红线继续有效，未触碰 `chem-clean-*`、未知会话、invsqrt 或 Kaggle worker。
