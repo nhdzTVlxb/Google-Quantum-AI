@@ -310,3 +310,10 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 22/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## Guarded superstack 启动 fixed-seed 验证 · 2027-01-01 05:16 SGT
+
+- `p12_pass6_guarded_superstack` 已完成 8-pass clean-room stack：dual24、dots2x3、D3-M5、doubleend_m13、C29、Kummer shrink、D5C16 guard、PG6。
+- Q=900，C=697,810，num_ops=220,574,763，max static paid `305106`，相对 Phase 10 `-?`（相对前一 superstack 由于 guard 额外成本上升），SHA `26498477...`。
+- 2,048-shot official smoke `0/0`，mean T `303723.7866`。
+- Fixed-seed 102,400-shot verifier 已在 `dqi-clean-cpu1` 启动，目标是消除此前的 inherited zero-denominator value error。GPU lane继续等待 CPU evidence chain 完成。
