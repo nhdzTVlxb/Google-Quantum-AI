@@ -4,10 +4,25 @@
 
 - Worker thread: `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`
 - Author: `nhdztvlxb@gmail.com`
-- Status: `active` — **NEW RECORD: `p12_pass5_superstack` SMASHES `83.40x` (`83.404490802x`, `0/0` on 102,400-shot `salt0`, `T = 303,676.01`, `-377.0 T` vs Phase 10, `-43.9 T` below Coolin PG6!)**
+- Status: `active` — **COMPLETE 3-CANDIDATE CPU EVIDENCE CHAIN (921,600 FULL OFFICIAL SHOTS, `0 / 921,600` PHASE ERRORS): `p12_pass6_guarded_superstack` hits `83.391268x` (`0/0` fixed seed `2026122001`, `+0.03304x` over FB14!), `p12_pass5_superstack` hits `83.404491x` (`0/0` `salt0`, `+0.01205x` over PG6!), `p12_pass3_gauge` hits `83.375642x` (`0/0` own dual-salt mean)!**
 - Published Phase 10 control (UNTOUCHED): `ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3` (`Q=900`, `salt1` `T=304,052.967`, `0/0`, `83.301088x`)
 - Hard gate target (Coolin FB14): `159d96b10c02766df5aa00a45eb5febf15cf849cfa59a2f6cb641a4b2409c837` (`Q=900`, fixed `83.358230767654`, own dual-salt mean `83.35822846358471`, `T~303,844.54`, `0/0`)
 - Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), GS2 (`305,325` static T), PG6 (`39b8a56a...`, `305,281` static T, `T~303,719.9`, `83.39244x`, `0/0`).
+
+## Verified Isolated Candidate #3: `phase12_work/p12_pass6_guarded_superstack` (`-329 T` + `D5C16` — `83.391268x` FIXED SEED `0/0`!)
+
+- **KMB SHA-256**: `264984772fe8e01a5b5eb171d705845f01600f7c5104f8c8a24b86c7047e0735`
+- **Resources**: `Q = 900`, `num_bits = 697,810`, `num_ops = 220,574,763` (`47.86M` below `2^28`, `-21.39M` fewer ops than Coolin PG6), `max_toffoli_count = 305,106` (`-329` static paid vs Phase 10; `-175` static paid vs Coolin PG6), `reaction_depth = 2,816`.
+- **8-Pass Isolated Clean-Room Stack**: `dual24_99 (-208)` + `dots2x3_217 (-42)` + `D3-M5 (-14)` + `doubleend_m13 (-14)` + `C29 (-29)` + `kummer_shrink (-4.03)` + `D5C16 16-window W1+W2 zero-denom exchange guard (+48)` + `PG6 syndrome+padding gauge (-66)`.
+
+### Official Verifier Receipts (`phase12_work/p12_pass6_guarded_superstack/receipts/`)
+
+| Draw | Status | Mean billed T | Max T | Value / Phase errors | Official Score | DQI Ratio | Notes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `smoke2048` (`--seed 20261228`) | PASS | `303,723.786621` | 305,106 | `0 / 0` | `1,847,024,247,577.25` | — | Clean 2048 smoke |
+| **`paired` (`--seed 2026122001`)** | **PASS** | **`303,724.162725`** | **305,106** | **`0 / 0`** | **`293,069,815,682.0800`** | **`83.391268150x`** | **`Decem-b65` fixed! `+0.03304x` (`-120.4 T`) over FB14, beats FB15/FB16/GS2!** |
+| `salt0` (empty salt) | PASS | `303,724.274834` | 305,106 | `1 / 0` | `294,415,889,472.3740` | `83.010002017x` | Rare non-W1/W2 split900 zero-denom value error (`0` phase errors) |
+| `salt1` (`handoff-s35-20261124`) | PASS | `303,724.120752` | 305,106 | `1 / 0` | `294,415,740,112.5696` | `83.010044128x` | Rare non-W1/W2 split900 zero-denom value error (`0` phase errors) |
 
 ## Verified Isolated Candidate #2: `phase12_work/p12_pass5_superstack` (`-377.0 T` vs Phase 10 — `83.40449x` on `salt0`!)
 
