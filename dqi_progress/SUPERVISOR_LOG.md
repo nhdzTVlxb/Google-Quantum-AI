@@ -360,3 +360,16 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - **Lane B (`dqi-clean-gpu1`, 独立 T4 GPU，`/content/gpu_lane_dqi`)**：
   - 正在创建独立 `dqi-clean-gpu1` (T4)，编译 `gpu_km_fg_v5.cu` 与 `gpu_quad_fg.cu`，优先筛查尚未闭合的高价值张量：`dots2x2_gf8_R22`（76 处调用，若 `22->21` 潜在 `-532 T`）、`D3-M5` 11-term cell、`dots2x4/2x5/2x6`、`bez22/23/32_gf24`、`jet2_gf24_264`、`C29` 643-CCX、以及 `fifth_15` 等，严禁重复已闭合的 `fam25/fam70/fam99/crown/fiber/chorus/dots2x3_gf8_R31`。
 - **安全与同步**：严格遵守 DQI `dqi-clean-*` 前缀与 T4 上限，未触碰 `chem-clean-a3-l4`、未知会话、invsqrt 或 Kaggle worker；已扩展 GitHub 同步脚本包含 Pass 5/6 JSON 收据与 GPU 日志（排除一切二进制）。
+
+## Guarded superstack fixed-seed 通过 · 2027-01-01 05:46 SGT
+
+- `p12_pass6_guarded_superstack` fixed seed `2026122001` 已完成 102,400-shot official verifier，`value_errors=0, phase_errors=0`，mean T `303724.162725`，ratio `83.391268150x`，严格超过 FB14/FB15/FB16。
+- 空盐与 handoff 目前各有 1 个 value error，ratio 约 `83.0100x`。PROGRESS 已将问题归因到非 W1/W2 split900 的 rare zero-denominator 分支，phase errors 仍为 0。
+- Worker 正在运行 D5C16 forensic guard，目标是覆盖剩余分支并保持 fixed/empty/handoff 全部 `0/0`。
+- GPU lane 尚未启动，继续等待 CPU evidence chain 收口，避免并发改动影响 verifier。
+- 监工评分：92/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 3/10
