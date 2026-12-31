@@ -1,0 +1,12 @@
+{
+  "parent": "/content/work/p12_pass3d_kummer/dqi.kmb",
+  "parent_sha256": "ed526aa87ae45a75d967b02b5feab6f2f51bdf551c624d19cdc7cb24ba54dc1a",
+  "child": "/content/work/p12_pass5_superstack/dqi.kmb",
+  "child_sha256": "a95995d0e908cd2e4bcb1e8100151e9d110e55897bf67d733c13c504c818d85d",
+  "Q": 900,
+  "C": 697730,
+  "ops": 220207083,
+  "static_paid": 305058,
+  "delta_t": -66,
+  "elapsed_s": 66.95
+}

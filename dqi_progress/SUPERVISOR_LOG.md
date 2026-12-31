@@ -311,6 +311,21 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
 
+## 双 Lane 并行推进与 Pass 5/6 全量三组官方收据 · 2027-01-01
+
+- **Lane A (`dqi-clean-cpu1`, CPU High-RAM)**：
+  - PG6 `assert k==j` 完整性 bug 已修复并验证（`p12_pass4_d3m5_pg6` 2,048-shot smoke `0/0`，`303,722.53 T`）。
+  - `p12_pass5_superstack`（SHA `a95995d0...`，`Q=900, C=697,730, N=220,207,083, max_T=305,058`，`-377 T` vs Phase 10）已完成全部 3 组 102,400-shot 官方收据：
+    - `salt0`：**`0/0`**，`T=303,676.011514`，score `293,023,353,568.6026`，**`83.404490802x`**（超 FB14 `+0.04626x`，超 Coolin PG6 `+0.01205x`）。
+    - `salt1`：`1/0`，`T=303,676.126797`，`83.023163x`；`paired` (`2026122001`)：`1/0`，`T=303,676.105596`，`83.023169x`。307,200 shots 相位误差 `0`。
+  - `p12_pass6_guarded_superstack`（SHA `26498477...`，`Q=900, C=697,810, N=220,574,763, max_T=305,106`，`-329 T` vs Phase 10）已完成全部 3 组 102,400-shot 官方收据：
+    - `paired` (`2026122001`)：**`0/0`**，`T=303,724.162725`，score `293,069,815,682.0800`，**`83.391268150x`**（消除 `Decem-b65`，严格超过 FB14 `83.358231x` 达 `+0.03304x` / `-120.38 T`）。
+    - `salt0`：`1/0`，`T=303,724.274834`，`83.010002x`；`salt1`：`1/0`，`T=303,724.120752`，`83.010044x`。307,200 shots 相位误差 `0`。
+  - 当前 Lane A 任务：精确复现并归因 `p12_pass6_guarded_superstack` 在 `salt0`/`salt1` 上的单发 value error（区分未守卫零分母窗口 vs pass 边缘回归），并导出未闭合高杠杆张量清单给 Lane B；保留 `p12_pass3_gauge` 与 Phase 10 发布源零修改。
+- **Lane B (`dqi-clean-gpu1`, 独立 T4 GPU，`/content/gpu_lane_dqi`)**：
+  - 正在创建独立 `dqi-clean-gpu1` (T4)，编译 `gpu_km_fg_v5.cu` 与 `gpu_quad_fg.cu`，优先筛查尚未闭合的高价值张量：`dots2x2_gf8_R22`（76 处调用，若 `22->21` 潜在 `-532 T`）、`D3-M5` 11-term cell、`dots2x4/2x5/2x6`、`bez22/23/32_gf24`、`jet2_gf24_264`、`C29` 643-CCX、以及 `fifth_15` 等，严禁重复已闭合的 `fam25/fam70/fam99/crown/fiber/chorus/dots2x3_gf8_R31`。
+- **安全与同步**：严格遵守 DQI `dqi-clean-*` 前缀与 T4 上限，未触碰 `chem-clean-a3-l4`、未知会话、invsqrt 或 Kaggle worker；已扩展 GitHub 同步脚本包含 Pass 5/6 JSON 收据与 GPU 日志（排除一切二进制）。
+
 ## Guarded superstack 启动 fixed-seed 验证 · 2027-01-01 05:16 SGT
 
 - `p12_pass6_guarded_superstack` 已完成 8-pass clean-room stack：dual24、dots2x3、D3-M5、doubleend_m13、C29、Kummer shrink、D5C16 guard、PG6。
@@ -330,3 +345,18 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 22/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## 双 Lane 并行推进与 Pass 5/6 全量三组官方收据 · 2027-01-01
+
+- **Lane A (`dqi-clean-cpu1`, CPU High-RAM)**：
+  - PG6 `assert k==j` 完整性 bug 已修复并验证（`p12_pass4_d3m5_pg6` 2,048-shot smoke `0/0`，`303,722.53 T`）。
+  - `p12_pass5_superstack`（SHA `a95995d0...`，`Q=900, C=697,730, N=220,207,083, max_T=305,058`，`-377 T` vs Phase 10）已完成全部 3 组 102,400-shot 官方收据：
+    - `salt0`：**`0/0`**，`T=303,676.011514`，score `293,023,353,568.6026`，**`83.404490802x`**（超 FB14 `+0.04626x`，超 Coolin PG6 `+0.01205x`）。
+    - `salt1`：`1/0`，`T=303,676.126797`，`83.023163x`；`paired` (`2026122001`)：`1/0`，`T=303,676.105596`，`83.023169x`。307,200 shots 相位误差 `0`。
+  - `p12_pass6_guarded_superstack`（SHA `26498477...`，`Q=900, C=697,810, N=220,574,763, max_T=305,106`，`-329 T` vs Phase 10）已完成全部 3 组 102,400-shot 官方收据：
+    - `paired` (`2026122001`)：**`0/0`**，`T=303,724.162725`，score `293,069,815,682.0800`，**`83.391268150x`**（消除 `Decem-b65`，严格超过 FB14 `83.358231x` 达 `+0.03304x` / `-120.38 T`）。
+    - `salt0`：`1/0`，`T=303,724.274834`，`83.010002x`；`salt1`：`1/0`，`T=303,724.120752`，`83.010044x`。307,200 shots 相位误差 `0`。
+  - 当前 Lane A 任务：精确复现并归因 `p12_pass6_guarded_superstack` 在 `salt0`/`salt1` 上的单发 value error（区分未守卫零分母窗口 vs pass 边缘回归），并导出未闭合高杠杆张量清单给 Lane B；保留 `p12_pass3_gauge` 与 Phase 10 发布源零修改。
+- **Lane B (`dqi-clean-gpu1`, 独立 T4 GPU，`/content/gpu_lane_dqi`)**：
+  - 正在创建独立 `dqi-clean-gpu1` (T4)，编译 `gpu_km_fg_v5.cu` 与 `gpu_quad_fg.cu`，优先筛查尚未闭合的高价值张量：`dots2x2_gf8_R22`（76 处调用，若 `22->21` 潜在 `-532 T`）、`D3-M5` 11-term cell、`dots2x4/2x5/2x6`、`bez22/23/32_gf24`、`jet2_gf24_264`、`C29` 643-CCX、以及 `fifth_15` 等，严禁重复已闭合的 `fam25/fam70/fam99/crown/fiber/chorus/dots2x3_gf8_R31`。
+- **安全与同步**：严格遵守 DQI `dqi-clean-*` 前缀与 T4 上限，未触碰 `chem-clean-a3-l4`、未知会话、invsqrt 或 Kaggle worker；已扩展 GitHub 同步脚本包含 Pass 5/6 JSON 收据与 GPU 日志（排除一切二进制）。

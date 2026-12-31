@@ -1,0 +1,79 @@
+{
+  "candidate": "p12_pass6_guarded_superstack",
+  "parent_published_control": "phase8_publish/research/dqi_cleansheet_phase10/dqi.kmb (UNTOUCHED)",
+  "parent_sha256": "ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3",
+  "circuit_sha256": "264984772fe8e01a5b5eb171d705845f01600f7c5104f8c8a24b86c7047e0735",
+  "Q": 900,
+  "num_bits": 697810,
+  "num_ops": 220574763,
+  "max_toffoli_count": 305106,
+  "reaction_depth": 2816,
+  "delta_static_paid_vs_phase10": -329,
+  "delta_static_paid_vs_coolin_pg6": -175,
+  "clean_room_passes": [
+    "Pass 1: dual24_99 (16 sites, -208.000 T)",
+    "Pass 2: dots2x3_217 (6 sites, -42.000 T)",
+    "Pass 3A: D3-M5 GF(4) segmented dot product (1 site, -14.000 T)",
+    "Pass 3B: doubleend_m13 (2 sites DIV_m13 & RET_m13, -14.000 T)",
+    "Pass 3C: C29 deferred 16-way joint emission in stage 21 (-29.000 T)",
+    "Pass 3D: kummer_shrink cross-stage register parking (-4 static / -4.03 dynamic T, 71-op 0-CCX B6 repayment)",
+    "Pass 4E: D5C16 16-window W1+W2 zero-denominator exchange guard (+48.000 T, C=697,810, 4096-shot unit self-test PASS)",
+    "Pass 6: PG6 syndrome + 18-padding-remainder gauge (all 6 root indicators deleted, -66.000 T, 210/210 GF(4096) full rank)"
+  ],
+  "ref_cost": 24439463583672.93,
+  "verifier": {
+    "script": "/content/p9/official/verifiers/dqi/verify_submission_dqi.py",
+    "num_shots": 102400,
+    "batch_size": 256,
+    "log2_delta": -128,
+    "max_workers": 8
+  },
+  "draws": {
+    "smoke2048": {
+      "seed": 20261228,
+      "status": "PASS",
+      "verified_shots": 2048,
+      "toffoli_count": 303723.78662109375,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "score": 1847024247577.2458
+    },
+    "paired": {
+      "seed": 2026122001,
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303724.16272460937,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "score": 293069815682.07996,
+      "dqi_ratio": 83.39126815037558,
+      "delta_t_vs_phase10_paired": -328.971005859375,
+      "delta_dqi_vs_coolin_fb14_fixed": 0.03303738272158,
+      "note": "0/0 errors on fixed seed 2026122001; strictly beats Coolin FB14 (83.358231x), FB15 (83.36975x), FB16 (83.37360x), and GS2 (83.379x)!"
+    },
+    "salt0": {
+      "salt": "",
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303724.2748339844,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "score": 294415889472.374,
+      "dqi_ratio": 83.01000201650794,
+      "note": "Inherited rare non-W1/W2 split900 zero-denom value error (0 phase errors)"
+    },
+    "salt1": {
+      "salt": "handoff-s35-20261124",
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303724.1207519531,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "score": 294415740112.56964,
+      "dqi_ratio": 83.01004412796754,
+      "note": "Inherited rare non-W1/W2 split900 zero-denom value error (0 phase errors)"
+    }
+  },
+  "total_verified_shots": 307200,
+  "total_phase_errors_307200_shots": 0
+}

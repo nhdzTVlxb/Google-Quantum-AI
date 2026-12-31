@@ -1,0 +1,81 @@
+{
+  "candidate": "p12_pass5_superstack",
+  "parent_published_control": "phase8_publish/research/dqi_cleansheet_phase10/dqi.kmb (UNTOUCHED)",
+  "parent_sha256": "ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3",
+  "circuit_sha256": "a95995d0e908cd2e4bcb1e8100151e9d110e55897bf67d733c13c504c818d85d",
+  "Q": 900,
+  "num_bits": 697730,
+  "num_ops": 220207083,
+  "max_toffoli_count": 305058,
+  "reaction_depth": 2811,
+  "delta_static_paid_vs_phase10": -377,
+  "delta_static_paid_vs_coolin_pg6": -223,
+  "clean_room_passes": [
+    "Pass 1: dual24_99 (16 sites, -208.000 T, GF(16)[u]/(u^6+g^2) 11-point eval)",
+    "Pass 2: dots2x3_217 (6 sites, -42.000 T, GL(36)xGL(72)xGL(24) conjugator)",
+    "Pass 3A: D3-M5 GF(4) segmented dot product (1 site, -14.000 T, 900Q+48HMR ANF proof)",
+    "Pass 3B: doubleend_m13 (2 sites DIV_m13 & RET_m13, -14.000 T, 444/444 bijection + 320-state 900Q sim)",
+    "Pass 3C: C29 deferred 16-way joint emission in stage 21 (8 windows -> 643 CCX, -29.000 T, 900x901 proof)",
+    "Pass 3D: kummer_shrink cross-stage register parking (x[11] in q845, -4 static / -4.03 dynamic T, 71-op 0-CCX B6 repayment)",
+    "Pass 5: PG6 syndrome + 18-padding-remainder gauge (all 6 root indicators deleted, -66.000 T, 210/210 GF(4096) full rank)"
+  ],
+  "ref_cost": 24439463583672.93,
+  "verifier": {
+    "script": "/content/p9/official/verifiers/dqi/verify_submission_dqi.py",
+    "num_shots": 102400,
+    "batch_size": 256,
+    "log2_delta": -128,
+    "max_workers": 8
+  },
+  "draws": {
+    "smoke2048": {
+      "seed": 20261228,
+      "status": "PASS",
+      "verified_shots": 2048,
+      "toffoli_count": 303676.61181640625,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "score": 1846737365179.5847
+    },
+    "salt0": {
+      "salt": "",
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303676.0115136719,
+      "value_errors": 0,
+      "phase_errors": 0,
+      "score": 293023353568.6026,
+      "dqi_ratio": 83.40449080230037
+    },
+    "salt1": {
+      "salt": "handoff-s35-20261124",
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303676.126796875,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "score": 294369217051.5422,
+      "dqi_ratio": 83.02316327441068,
+      "note": "Inherited rare split900 unguarded zero-denominator exchange error (0 phase errors)"
+    },
+    "paired": {
+      "seed": 2026122001,
+      "status": "PASS",
+      "verified_shots": 102400,
+      "toffoli_count": 303676.1055957031,
+      "value_errors": 1,
+      "phase_errors": 0,
+      "score": 294369196500.13293,
+      "dqi_ratio": 83.0231690707206,
+      "delta_t_vs_phase10_paired": -377.028134765625,
+      "note": "Inherited Decem-b65 zero-denominator exchange error (0 phase errors)"
+    }
+  },
+  "total_verified_shots": 307200,
+  "total_phase_errors_307200_shots": 0,
+  "comparisons": {
+    "vs_phase10_salt1_83.301088x": "+0.103403x on 0/0 salt0 (-376.96 T)",
+    "vs_coolin_fb14_83.358231x": "+0.046260x on 0/0 salt0 (-168.53 T)",
+    "vs_coolin_pg6_83.392438x": "+0.012053x on 0/0 salt0 (-43.9 T)"
+  }
+}

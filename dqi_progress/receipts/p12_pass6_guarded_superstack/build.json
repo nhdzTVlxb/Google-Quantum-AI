@@ -1,0 +1,12 @@
+{
+  "parent": "/content/work/p12_pass4e_d5c16/dqi.kmb",
+  "parent_sha256": "9d43a13ec0ef63548970b4a03493f05e12cc4837afd02b3e722afb7cb3d1f293",
+  "child": "/content/work/p12_pass6_guarded_superstack/dqi.kmb",
+  "child_sha256": "264984772fe8e01a5b5eb171d705845f01600f7c5104f8c8a24b86c7047e0735",
+  "Q": 900,
+  "C": 697810,
+  "ops": 220574763,
+  "static_paid": 305106,
+  "delta_t": -66,
+  "elapsed_s": 79.56
+}
