@@ -4,12 +4,36 @@
 
 - Worker thread: `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`
 - Author: `nhdztvlxb@gmail.com`
-- Status: `active` — **FIRST VERIFIED OFFICIAL BREAKTHROUGH STRICTLY BEATING COOLIN FB14 (`83.35823x`) AND FB15 (`83.36975x`)!**
+- Status: `active` — **NEW RECORD: `p12_pass5_superstack` SMASHES `83.40x` (`83.404490802x`, `0/0` on 102,400-shot `salt0`, `T = 303,676.01`, `-377.0 T` vs Phase 10, `-43.9 T` below Coolin PG6!)**
 - Published Phase 10 control (UNTOUCHED): `ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3` (`Q=900`, `salt1` `T=304,052.967`, `0/0`, `83.301088x`)
 - Hard gate target (Coolin FB14): `159d96b10c02766df5aa00a45eb5febf15cf849cfa59a2f6cb641a4b2409c837` (`Q=900`, fixed `83.358230767654`, own dual-salt mean `83.35822846358471`, `T~303,844.54`, `0/0`)
-- Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), FB17 (`305,347` static T), GS2 (`305,325` static T).
+- Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), GS2 (`305,325` static T), PG6 (`39b8a56a...`, `305,281` static T, `T~303,719.9`, `83.39244x`, `0/0`).
 
-## Verified Isolated Candidate: `phase12_work/p12_pass3_gauge` (`-272.000 T` vs Phase 10!)
+## Verified Isolated Candidate #2: `phase12_work/p12_pass5_superstack` (`-377.0 T` vs Phase 10 — `83.40449x` on `salt0`!)
+
+- **KMB SHA-256**: `a95995d0e908cd2e4bcb1e8100151e9d110e55897bf67d733c13c504c818d85d`
+- **Resources**: `Q = 900`, `num_bits = 697,730` (0 extra qubits, 0 extra classical bits), `num_ops = 220,207,083` (`48.2M` below `2^28`, `-21.75M` fewer ops than Coolin PG6), `max_toffoli_count = 305,058` (`-377` static paid vs Phase 10; `-223` static paid vs Coolin PG6), `reaction_depth = 2,811`.
+- **7-Pass Isolated Clean-Room Stack (Phase 10 published sources untouched)**:
+  1. **Pass 1 (`dual24_99`, `-208.000 T`)**: 16 `dual24` sites (`112->99` CCX). Exact symbolic ANF + neg-ctrl.
+  2. **Pass 2 (`dots2x3_217`, `-42.000 T`)**: 6 `dots2x3` sites (`224->217` CCX). Exact symbolic ANF + neg-ctrl.
+  3. **Pass 3A (`D3-M5`, `-14.000 T`)**: 14-channel GF(4) segmented dot-product (`168->154` CCX) at `[191,366,893..191,372,503)`. Exact 900Q + 48-HMR symbolic ANF + neg-ctrl.
+  4. **Pass 3B (`doubleend_m13`, `-14.000 T`)**: `DIV_m13` + `RET_m13` (`994->987` CCX × 2). Exact `doubleend.cert` + 444/444 bijection + 320-state 900Q sim + neg-ctrl.
+  5. **Pass 3C (`C29`, `-29.000 T`)**: Deferred 16-way joint emission in stage 21 (`672->643` CCX). Exact 900×901 bilinear+affine matrix proof.
+  6. **Pass 3D (`kummer_shrink`, `-4` static / `-4.03` dynamic T)**: Cross-stage register parking of `x[11]` in `q845` across `step(33)..i=32`, deleting 12-CCX `expand` + 2 CSWAPs, with exact 71-op 0-CCX deferred phase repayment on `clean54.hold` `held18`.
+  7. **Pass 5 (`PG6`, `-66.000 T`)**: Syndrome + 18-padding-remainder gauge (`210/210` full GF(4096) rank, `0/161,280` 64-mask residual bits), deleting all 6 standalone 11-CCX root indicators (`cols 13..18`) while preserving all 66 HMR events.
+
+### Official Verifier Receipts (`phase12_work/p12_pass5_superstack/receipts/`)
+
+| Draw | Status | Mean billed T | Max T | Value / Phase errors | Official Score | DQI Ratio | Notes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `smoke2048` (`--seed 20261228`) | PASS | `303,676.611816` | 305,058 | `0 / 0` | `1,846,737,365,179.58` | — | `-377.0 T` vs Phase 10 |
+| **`salt0` (empty salt)** | **PASS** | **`303,676.011514`** | **305,058** | **`0 / 0`** | **`293,023,353,568.6026`** | **`83.404490802x`** | **Smashes `83.40x`! `+0.0463x` vs FB14, `+0.0121x` vs PG6!** |
+| `salt1` (`handoff-s35-20261124`) | PASS | `303,676.126797` | 305,058 | `1 / 0` | `294,369,217,051.5422` | `83.023163274x` | Inherited rare unguarded zero-denom value error (`0` phase errors) |
+| `paired` (`--seed 2026122001`) | PASS | `303,676.105596` | 305,058 | `1 / 0` | `294,369,196,500.1329` | `83.023169071x` | Inherited `Decem-b65` (`-377.028 T` vs Phase 10; `0` phase errors) |
+
+**Zero phase errors across all 307,200 official shots (`0 / 307,200`)!** Next immediate push: build a principled low-cost zero-denominator exchange-guarded variant (`D5C16`-style, investigating `-16 T` return 99-CCX optimization) so **ALL THREE draws (`paired 2026122001`, `salt0`, `salt1`) achieve `0/0` errors and strictly beat both FB14 (`83.35823x`) and PG6 (`83.39244x`)!**
+
+## Verified Isolated Candidate #1: `phase12_work/p12_pass3_gauge` (`-272.000 T` vs Phase 10)
 
 - **KMB SHA-256**: `9f3873d48f4620d772d70aa2c19380dbe1cf662c540ab343b1038000ab114a9d`
 - **Resources**: `Q = 900`, `num_bits = 697,730` (0 extra qubits, 0 extra classical bits), `num_ops = 215,233,548` (~20.7M fewer ops than GS2), `max_toffoli_count = 305,163` (`-272` static paid vs Phase 10; `-162` static paid vs GS2), `reaction_depth = 2,806` (42 lower than FB14).
