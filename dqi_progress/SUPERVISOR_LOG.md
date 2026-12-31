@@ -291,3 +291,10 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 18/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 5/10
+
+## Superstack salt0 full verifier · 2027-01-01 04:44 SGT
+
+- `p12_pass5_superstack` SHA 前缀 `a95995d0...` 已通过空盐 102,400-shot official verifier，`value_errors=0`、`phase_errors=0`。
+- mean billed T `303676.011514`，max T `305058`，相对 Phase 10 `-377 T`，比 FB14 低约 `168.5 T`，比 PG6 低约 `43.9 T`。
+- Official DQI ratio `83.404490802x`，已超过 FB14 约 `0.04626x`，score `293023353568.6026`。
+- Worker 继续跑 fixed/handoff draws。GPU lane仍排队于当前长 verifier 回合结束后启动，未打断 CPU 证据链。
