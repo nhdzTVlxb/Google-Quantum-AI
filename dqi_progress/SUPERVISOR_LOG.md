@@ -298,3 +298,15 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - mean billed T `303676.011514`，max T `305058`，相对 Phase 10 `-377 T`，比 FB14 低约 `168.5 T`，比 PG6 低约 `43.9 T`。
 - Official DQI ratio `83.404490802x`，已超过 FB14 约 `0.04626x`，score `293023353568.6026`。
 - Worker 继续跑 fixed/handoff draws。GPU lane仍排队于当前长 verifier 回合结束后启动，未打断 CPU 证据链。
+
+## Superstack salt0 full receipt · 2027-01-01 04:46 SGT
+
+- `p12_pass5_superstack` 的 salt0 102,400-shot official receipt 已通过，`0/0`。
+- Mean billed T `303676.011514`，max T `305058`，official score `293023353568.6026`，DQI ratio `83.404490802x`，比 FB14 高约 `0.04626x`。
+- Fixed/handoff 两组仍待完成，GPU lane 继续排队于 CPU 长验证之后。当前只把候选记录为强突破，未提前晋级为最终发布件。
+- 监工评分：90/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 22/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 3/10
