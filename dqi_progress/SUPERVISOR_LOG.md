@@ -264,3 +264,9 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - Lane B 使用独立 `dqi-clean-gpu1` T4，优先筛查 D3-M5、RET_m13、C29、fifth_15 等尚未闭合目标，独立保存日志与统计，避免重复已完成 rank screen。
 - 已创建并推送 GitHub 镜像分支 `nhdzTVlxb/Google-Quantum-AI:dqi-supervisor-20270101`。本地 watcher PID `26918` 每 60 秒同步 `PROGRESS.md`、`SUPERVISOR_LOG.md`、轻量脚本、日志和 JSON 收据，明确排除 KMB/GZ/大二进制。
 - 跨基准安全红线继续有效，未触碰 `chem-clean-*`、未知会话、invsqrt 或 Kaggle worker。
+
+## 并行 lane 与实时同步确认 · 2027-01-01 04:37 SGT
+
+- CPU lane 已推进到 `p12_pass5_superstack`，包含 D3-M5、C29、register parking 和 PG6。当前 smoke 把剩余问题定位在 Kummer B6 deferred-phase repayment，worker 正在做精确修补。
+- GPU lane 已排队到当前 worker 回合结束后启动，独立使用 `dqi-clean-gpu1` T4，目标是 D3-M5、RET_m13、C29、fifth_15 等未重复高价值结构。
+- GitHub 镜像分支 `nhdzTVlxb/Google-Quantum-AI:dqi-supervisor-20270101` 已推送。已改用 LaunchAgent `com.nhdztvlxb.dqi-progress-sync`，Python daemon 每 60 秒同步 progress、supervisor log、轻量脚本、日志和 JSON 收据，明确排除 KMB/GZ/大二进制。
