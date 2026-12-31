@@ -277,3 +277,17 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - Smoke `0/0`，mean Toffoli `303676.6118`，比 Coolin PG6 低约 43.3 T。完整 102,400-shot salt0 正在 `dqi-clean-cpu1` 运行。
 - GPU lane 仍排队于当前 CPU verifier 回合结束后启动，避免打断长验证。
 - GitHub sync daemon 已通过 LaunchAgent 运行，进度分支持续更新。
+
+## 定时巡检 · 2027-01-01 04:43 SGT
+
+- Worker `5380cdbb-8cee-4a53-9981-ca77f7d1c09d` 仍为 `active / inProgress`，Renga current `a-6c443965`，未见授权错误。
+- `p12_pass5_superstack` 已通过 2,048-shot official smoke，SHA `a95995d0...`，Q=900，C=697,730，num_ops=220,207,083，max static paid `305058`，相对 Phase 10 `-377 T`，mean Toffoli `303676.6118`，`0/0`。
+- 当前 `salt0` 102,400-shot full verifier 正在 CPU lane 运行，尚未生成完整 receipts。GPU lane 已排队到当前 CPU 长验证回合结束后启动，避免打断 verifier。
+- GitHub LaunchAgent daemon 正常运行，最近同步时间已更新，分支 `dqi-supervisor-20270101` 已推送最新进度。
+- 远端 status CLI 本轮仍 15 秒超时，但 worker 长任务与日志持续更新，没有判定 VM 掉线，也未干预其他窗口。
+- 监工评分：88/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 18/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 5/10
