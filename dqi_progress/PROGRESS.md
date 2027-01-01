@@ -85,8 +85,15 @@ All full runs used `verify_submission_dqi.py` (`f14274bc...`), `kickmix.so` (`c6
   - `crown_39` (`24->12`, R=39): 71.9M flips, held at 39.
   - `fiber_52` (37.0M flips -> 52), `chorus_54` (29.9M flips -> 54).
 
-## Next Active Push (Executing Now)
+## Next Active Push (Executing Now — Pass 7 Forensic & Architectural Breakthroughs)
 
-1. **Pass 4 — Register Parking (`kummer_shrink`) on Phase 10 lineage (`-4.03 T`)**: Port cross-stage `x[11]` parking in `q845` + Kummer deferred phase repayment onto our isolated candidate to push mean billed below `303,777 T` (`83.3767x+`).
-2. **Fixed-Seed `Decem-b65` Audit & Clean Zero-Denom Variant**: Check whether a minimal/clean zero-denominator exchange guard yields `0/0` on ALL THREE draws (`paired 2026122001`, `salt0`, `salt1`) while STILL strictly beating Coolin FB14 (`83.35823x`) on every single draw.
-3. **Compute Hygiene**: `dqi-clean-gpu1` already stopped; only `dqi-clean-cpu1` active for DQI; zero contact with `chem-clean-*`, unknown sessions, invsqrt, or Kaggle workers.
+- **Runtime Recovery (2027-01-01 00:46 UTC)**: `task-937` hit a transient Colab websocket disconnect (`RuntimeError: Connection was lost`); verified `dqi-clean-cpu1` (`m-hm-euw4b0-2rsh1ahb7n75z`, 8-vCPU High-RAM) is alive and all `/content/work` checkpoints (`p12_pass6_guarded_superstack`, `p12_pass5_superstack`, `cpu_fg_screen`, `split900_src`, `cpu_km_fg`) are 100% intact. Zero contact with `chem-clean-a3-l4` or other benchmarks.
+- **Whole-Circuit Forensic Audit Completed on `p12_pass6_guarded_superstack` (`303,724.16 T`, only `4.26 T` above Coolin PG6)**:
+  1. **Exact PG6 Delta Accounting (`+175` static / `+4.26` dynamic T)**: Accounted for `FB11R` (`11` alternate reverse windows, `+176` static / `-1.38 T` dynamic) and `FB12` (exact site located at op `214,942,392`, `-1` static / `-0.25 T` dynamic).
+  2. **High-Leverage Targets Identified & Screening Now**:
+     - **`pencil39`/`aurora`/`restriction` Anchor Blocks & `k=14..17` Threshold**: `p12_pass6` has **38 sites** of pure bilinear `50`-CCX `12×12->30` anchor blocks (`1,900` CCX; `-38 T` per rank drop!) and **36 sites** of pure bilinear `41`-CCX `12×12->18` anchor blocks (`1,476` CCX; `-36 T` per rank drop!), plus **63** `k=5..17` `k×42` CRT windows (`k=16` ×6, `k=17` ×3) left unpatched by `aurora.py`'s `n in (18,19,20)` cutoff even though `39k+41` beats `42k` down to `k=14`!
+     - **`orig_joint422_60` (`282`-CCX ×7 = `1,974` CCX)** vs `joint422_48_280.txt` (`48×48->48`, `280` CCX).
+     - **`cubic25_16x` (`25`-CCX pure cubic phase ×16 = `400` CCX, saved at `/content/work/cpu_fg_screen/cubic25_16x.npz`)**: symmetric `Sym^3(F_2^30)` phase rank screen (`-16 T` per rank drop).
+     - **Unused `split900/compiler/patches_w2d9/` at `Q=900`** (`52` unused modules including `jet15`, `widequad`, `wideloan`, `pairfour`, `ret3bulk`, `ret3panel`, `thinleaf`, `odd_witness`, `towerfold`): benchmarking in `D9_MODE=stages` on `dqi-clean-cpu1`.
+  3. **Falsified / Closed Routes Logged (Do Not Repeat)**: `clean22` (`83 T` vs `54 T`, `+29 T` worse), `railshift` standalone (`kept=(0,1)` no closure), Vein A `>=61` clean qubits at `r_lo` (`0` free in `0..839`), 1-ancilla 3-CCX in-place `GF(4)` mul (mathematically impossible, lower bound 4), naive `F_8[t]` colliding-point `poly_1x(k-2)` with `deg(alpha)>=1`, `DC col 19` (`245 > 241` gauge equations).
+- **Compute Hygiene**: Only `dqi-clean-cpu1` active for DQI; T4 GPU slot still held by `chem-clean-a3-l4` (untouched); zero contact with `chem-clean-*`, unknown sessions, invsqrt, or Kaggle workers.
