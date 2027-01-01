@@ -563,3 +563,15 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## CPU2 p12_pass6 复建巡检 · 2027-01-01 12:46 SGT
+
+- worker 正在 CPU2 重新运行 Pass 3D → Pass 4E → Pass 6 链路，已修复 exp197/exp199 符号链接路径。
+- CPU2 runtime 在线，但复建任务尚未产生新 KMB 或 receipts。现有 guarded superstack 收据不变，fixed `0/0`、salt0/salt1 各 1 个 value error，phase errors 全 0。
+- GitHub sync 正常，未触碰其他基准。
+- 监工评分：90/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 13/15
+  - 节奏自主性 3/10
