@@ -575,3 +575,16 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 13/15
   - 节奏自主性 3/10
+
+## Carry unit proof巡检 · 2027-01-01 13:15 SGT
+
+- CPU2 正在验证 carry candidate：16-shot 真实 DQI prefix state 与 4,096-shot kickmix unit proof，目标是确认 `q816..827`/`q840..899` 精确态、59-ancilla、q899 零触碰和 131-T carry 在值/相位/脏位上 `0/4096`。
+- Worker 已完成一次 probe 并修正 unit proof 脚本，暂无新 KMB 或 official receipts。
+- Guarded superstack receipts 未变化，fixed `0/0`，salt0/salt1 各 1 个 value error，phase errors 全 0。
+- CPU2 在线但当前空闲等待下一次安全执行，GitHub sync 正常，未触碰其他基准。
+- 监工评分：92/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 3/10
