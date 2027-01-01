@@ -693,3 +693,79 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
 - 下一步：
   1. 定位并守卫 `salt0` 唯一残余零分母 `fid`（预期 `+3 T`），冲击**全三抽 `0/0` 且仍 > `83.394x`**（满足 `.kmb.gz` 三抽全 `0/0` 发布门禁）；
   2. 推进 58-ancilla `k=3` 扫描压缩（已筛出 `ALL 6 dual coords y[0..5] mutually isotropic = True` 及 `120/120 W13-retirable MID triples`）以冲击 **`CK2 (-40 T)` -> `~83.402x`**！
+
+## 四路接力巡检与 Release 核验 · 2027-01-01 14:00 SGT
+
+- 主线 `5380cdbb` active，保持 92/100。
+- L16 fusion `085488d6` active，QF16/M10 等正交目标已锁定，保持 82/100。
+- D1 `fa12242f` active，dqi-fuse-cpu1 正在运行 `run_width_hunt_subfields.py`，继续 CK3+ scan width / subfield carry，提升至 82/100。
+- D2 `5629a2df` active，已完成 L16 guard/return 深挖并发布 `dqi-p12-pass3-gauge` research release，保持 88/100。
+- 已确认 Release 资产完整：`dqi.kmb.gz`、SHA256SUMS、paired/salt0/salt1/smoke/summary JSON。paired 明确为 `1/0`，所以该 release 已对外标注为双盐研究候选，没有误标成三抽全 `0/0`。
+- 四路均 active，无需接棒；qcc-opt main 同步持续，未触碰 chem/invsqrt/Kaggle。
+
+## D1 CK+ carry scan restarted · 2027-01-01 14:02 SGT
+
+- D1 runtime `dqi-fuse-cpu1` 现显示 BUSY，正在运行 `run_width_hunt_subfields.py`，从只读审计进入 scan-width compaction/CK3+ exact search。Fusion worker 没有并发写入该 runtime，保持隔离协调。
+- CK+ 审计证据保持：CK3/CK4/CK5/CK6 投影 `-48/-63/-93/-141 T`，scan point 当前 58 ancilla，目标 W=57..54。
+- D2 已发布 p12-pass3 research release，继续 L16 guard/return；fusion 继续 QF16 rank screen；主线继续 CPU2 carry forensic。
+- 四路均 active，无接棒触发。监工评分：主线 92、fusion 82、D1 82、D2 88。
+
+## 四路持续推进巡检 · 2027-01-01 14:10 SGT
+
+- 四路 worker 均保持 `active / inProgress`，没有 idle 接棒触发。
+- D1 `fa12242f` 的 `dqi-fuse-cpu1` 正在运行 `run_reduce_cost0.py`，继续 CK+ scan-width/carry exact search；fusion 任务保持串行隔离。
+- D2 `5629a2df` 的 dqi-clean-cpu2 当前 idle，已完成 release pipeline 与 L16 audit，暂无升级候选 receipt。
+- 现有 release `dqi-p12-pass3-gauge` 仍完整可下载，paired 的 `1/0` 已在正文明确标注；没有三抽全 `0/0` 新 release。
+- qcc-opt main 同步正常，未触碰 chem/invsqrt/Kaggle。
+- 监工评分：主线 92/100，fusion 82/100，D1 82/100，D2 88/100。
+
+## 四路持续推进巡检 · 2027-01-01 14:12 SGT
+
+- 主线 `5380cdbb` active，CPU2 正在运行 `bench_es_wide_and_coupon.py`，继续 coupon/zero-denominator 与宽位结构筛查。
+- L16 fusion `085488d6` active，审计已完成，当前专用 runtime idle，尚无融合 KMB/receipt。
+- D1 CK+ `fa12242f` active，dqi-fuse-cpu1 当前 idle，CK3+ scan-width 任务已具备启动条件，但尚无新 receipt。
+- D2 `5629a2df` active，继续 L16 guard/return 与发布深挖；已有 p12-pass3 research release，尚无升级三抽全 `0/0` 电路。
+- qcc-opt main 同步 daemon 正常。当前远端最新 commit 为其他 track 的 invsqrt 同步，未影响 DQI 目录镜像。
+- 监工评分：主线 92/100，fusion 82/100，D1 82/100，D2 88/100。
+
+## D1 (`track_ck_plus`) `L16` `CK3+` 全栈代数封顶证明与 `GF(64) H3` 存在性发现 · 2027-01-01 16:30 SGT
+
+- **隔离与门禁状态**：D1 严格隔离在 `track_ck_plus/` 与 `/content/work_dqi_ckplus/`（`dqi-fuse-cpu1 <= 4` 核，只读 `/content/fuse/L16.kmb`，零修改 `fusion_l16/`、`phase12_work/`、其他 runtime）。**未发布 `.kmb.gz` Release**（严格遵守三抽 `102,400`-shot `0/0` 门禁，拒绝将 projected T 作为结果）。
+- **核心结论（5 项精确证明与 >10 亿次评估审计，详见 `track_ck_plus/PROGRESS.md` 与 `track_ck_plus/receipts/d1_ckplus_final_audit_and_proofs.json`）**：
+  1. **全局唯一可携带词证明**：审计 `L16.kmb` 全 243.25M ops 中全部 42 个 Pure-`Z_c` 词（481 c-bits），证明 41/42 个词回程 CCX 为 `0`，`t`（`W[41]`，`636` 残余 CCX）是唯一可携带词；313 个 `M43c` 扫描点（`W=58`, `131` paid = `11+12+15+14+25+12+42`）是唯一宽度瓶颈。
+  2. **零因子宽度定理**：证明在任何 `GF(2^n)` 双线性乘法中 `R_A >= 1`（在 12 条 `Y` 线出生前释放任意 `A` 线）数学上不可能，排除了 `R_A >= 1` 路径。
+  3. **`42-CCZ` 宽度与秩极限审计**：`OLD` (`W=60`) 与 `M43c` (`W=58`) 共用完全相同的 1,222-op `42-CCZ` 块（精确 `min rk(S_Y(u))=10`, 17 achievers）。>8 亿次三角形逃逸翻转（`v1..v5`，访问 `101,000+` 不同 rank-42 分解）未获 `W_Y<=9`；严格 `cost==0` 秩约简（1.6 亿次翻转）得 `K=3 (W_Y=9): 72->52`、`K=4 (W_Y=8): 81->58`；无约束 `42->41` 翻转图搜索（2,049 万翻转 + 59.8 万 `PLUS`）保持 `best_rank=42`。
+  4. **早期 `a`-HMR `d=3 -> 4` 紧界证明**：证明 `N6=a^{65}` 在 `L6=GF(64)`（`d=6`）仍可 `6/6` 剥离，但因 `a12=(q850 & q[12..23])^L(data)` 在 `q850=0` 时非零（`M6` popcount `2080/4096`），`A12=a*M` 阻断 `d>=4`（无吸收 `d=6` 上限 `6/12`；吸收进 `M6/M6+H4/M6+H4+N6` 时 `d=4` 上限 `7/12..8/12`、`10/28` ALL-28，对比 `d=3` `12/12`、`28/28`）。
+  5. **`GF(64)` 逆元 `H4 -> H3` 存在性突破与交接蓝图**：
+     - 解码 `M43c` 14-CCX `GF(64)` 逆元 SLP（`3+3+3+3+2` 层 + 4 次中间 HMR -> `H4`），证明 `H4` **100% plug-and-play**（`[1170..16356]` 零读取），并由精确单调前向闭包穷举证明 `M43c` 自身 14 线空间 `E8` 内 `0/927` 个 `H3` 链达到 `9/9`。
+     - 但在一般 `GF(64)` 中通过 600 万次 C++ 导向搜索**首次证明 3-helper `H3`（1 deg-2 + 1 deg-3 + 1 deg-4）数学存在**，找到 4 个精确 `9/9` 解（`HIT-1 / MUT-2 / MUT-3 / HIT-4`，原地 Dickson 秩和 `27–29`，低于 `M43c` `H4` 标定值 `28`）。
+     - 1,800 万次低秩 `(1,1,2)..(2,2,3)` 测试为 `0` 命中，实现 `<=14`-CCX 共享乘积 `H3` 逆元需要专门 SAT（CaDiCaL/Kissat）综合；未来一旦合成出 `<=14`-CCX 的 `H3` `GF(64)` 逆元，可直接替换 `M43c` `pos 700..1168` 立即解锁 `W=57` (`CK3 -48 T`, `83.418×`)，端到端验证与构建管线（`build_scan_point_from_42ccz.py` / `build_l16_ckplus.py` / `run_e2e_ck_candidate.py`）已完备就绪。
+
+## D1 H3 数学突破与四路巡检 · 2027-01-01 14:15 SGT
+
+- D1 CK+ 在 `dqi-fuse-cpu1` 运行 SAT/SLP synthesis，发现 GF(64) inverter 的精确 3-helper `H3` 数学解，已有 4 个 `9/9` closure hits，最佳 in-place Dickson CCX sum `27`。剩余瓶颈是把 H3 实现压进 `<=14 CCX` shared-product SLP，尚未 build/smoke。
+- D2 已完成 L16 条件预算、D5C16 guard 和 R32/R45/R56 high-leverage audit，继续准备 L16+ 改造与三抽 verifier。
+- Fusion 的 QF16/M10 rank 屏幕保持闭合结果，暂无融合 KMB。主线继续 CPU2 CK1/carry forensic。
+- 四路均 active，无 idle 接棒触发。Release 门禁继续要求三抽全 `0/0`。
+- 监工评分：主线 92/100，fusion 82/100，D1 88/100，D2 88/100。
+
+## D1 CK+ 结构墙与 H3 接口巡检 · 2027-01-01 14:18 SGT
+
+- D1 `fa12242f` 完成 CK+ 全量结构审计：W=58/131-paid M43c scan-point 形成多重紧界，CK3–CK8 仅保留 projection；直接搬运路线没有生成 KMB/receipt。D1 留下可执行的 GF(64) H3 SAT/SLP synthesis 入口，监工评分 `88/100`。
+- 主线 `5380cdbb` 继续 CPU2 高杠杆 forensic，评分 `92/100`。
+- L16 fusion `085488d6` 继续 QF16/HOT1/HOT2 结构筛查，暂无融合 KMB，评分 `82/100`。
+- D2 `5629a2df` 已完成 L16 guard/return 审计并保留 research Release，继续 R32/R45/R56，评分 `88/100`。
+- 四路均 active，无 idle 接力触发。Release 门禁和 qcc-opt main 同步继续有效。
+
+
+## Mainline Clean-Room Milestone: `p12_pass8_ck2_qf16` (`-44 T` vs `pass6`, `paired` `83.403354x` `0/0`, `307,200` shots `0` phase errors) · 2027-01-01 18:50 SGT
+
+- **隔离候选**：`phase12_work/p12_pass8_ck2_qf16`（远端 `/content/work/p12_pass8_ck2_qf16/dqi.kmb`，SHA-256 `5ebae7f746419ea9a26705beb5e33cd8eb8946f86ba3be41589d19825710c0de`，`Q=900, C=697,810, ops=220,733,857, static_paid=305,062`，Phase 10 发布源与其他 track 零修改）。
+- **核心突破**：
+  1. 独立推导出 `58`-ancilla `d=3` clean-room scan 模板（`perm3=(0,2,3)->(880,881,882)`，结合 `low24=(q0..23,q850)` 零成本 `cCZ` 偿还），在 `q850=0/1` 共 8,192 组全 900-qubit 仿真上通过 `0/8192` 值/相位/脏比特误差验证，`q898/q899` 全 corridor 零触碰、`+0 T`。
+  2. 利用 Word-68 跨 Region 4 停放（Region 4 零改动）携带 `S={0, 1875, 1022, 1197}`（删除 C29 中 40 CCX），并对 `rep=2315` 的 52-term 商 coset 做精确 `GF(2)` Dickson 辛标准形压缩（`52 -> 48`, `-4 T`），总计精确 `-44.000 T` vs `p12_pass6`（`-30.000 T` vs `p12_pass7_ck1`，static T 较 Coolin `L16` 低 `738 T`）。
+- **官方三签 102,400-shot 收据（已下载本地）**：
+  - `paired (2026122001)`：PASS, **`0/0`**, `mean_T = 303,680.150439`, `DQI = 83.403354x`（大幅超过 FB14 `83.3582x`、PG6 `83.3924x`、`pass7_ck1` `83.3952x`）
+  - `salt0`：PASS, `1/0`, `mean_T = 303,680.065742`（继承自 16-window `D5C16` 父本的 1 例非 W1/W2 zero-denom error，`0` phase error）
+  - `salt1 (handoff-s35-20261124)`：PASS, `1/0`, `mean_T = 303,680.016758`（同上，`0` phase error）
+- **下一步 (`p12_pass9`)**：补齐剩余 3 个未守卫交换窗口（`16 -> 19`，`+9 T` 实现三签全 `0/0`）并叠加四个 `99/84` 动态条件波（`R32 / R45 / R49 / R56`，至多 `-30 T/shot`），冲击三签全 `0/0` 且超越 `L16` (`83.40494x`) 至 `83.409x+`。

@@ -9,6 +9,27 @@
 - Hard gate target (Coolin FB14): `159d96b10c02766df5aa00a45eb5febf15cf849cfa59a2f6cb641a4b2409c837` (`Q=900`, fixed `83.358230767654`, own dual-salt mean `83.35822846358471`, `T~303,844.54`, `0/0`)
 - Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), GS2 (`305,325` static T), PG6 (`39b8a56a...`, `305,281` static T, `T~303,719.9`, `83.39244x`, `0/0`), CK2 (`6db51d2a...`, `305,241` static T).
 
+## Verified Isolated Candidate #5: `phase12_work/p12_pass8_ck2_qf16` (`-373 T` vs Phase 10 — `83.403354x` `paired` `0/0`, `static_T = 305,062`, `-738` below L16!)
+
+- **KMB SHA-256**: `5ebae7f746419ea9a26705beb5e33cd8eb8946f86ba3be41589d19825710c0de`
+- **Resources**: `Q = 900`, `num_bits = 697,810`, `num_ops = 220,733,857` (`47.70M` below `2^28`, `-22.51M` fewer ops than Coolin L16), `max_toffoli_count = 305,062` (`-44` static paid vs `p12_pass6`, `-30` vs `p12_pass7_ck1`, `-373` vs Phase 10, `-219` vs Coolin PG6, `-179` vs Coolin CK2, `-738` vs Coolin L16), `reaction_depth = 2,816`.
+- **Clean-Room 4-Module CK2 + Dickson QF16 + Word-68 Parking Architecture (`phase12_work/patch_p12_ck2_qf16.py`)**:
+  1. **Module 1 (`22,516,602..22,516,614`)**: Carry 2-bit `GF(2^2)` subspace `S = {0, 1875, 1022, 1197}` of word `t` on `(q898, q899)` (`SWAP(q859, q898)`, `12 HMR -> 32 ops`, `10 HMRs`).
+  2. **Module 2 (All 313 Scan Points)**: Clean-room **58-ancilla `d=3`** isotropic `V_lo` X-masking (`perm3=(0,2,3) -> (880,881,882)`) with `low24 = (q0..23, q850)` zero-T `cCZ` repayment (`q850 = AND(~q0..~q11)` guarantees `q850*q_j = 0`, placing every `a_dead * a_alive` cross-term in `QuadSpan(low24 + a_alive)`). Unit-proven **`0 / 8,192`** value/phase/dirty-ancilla errors across both `q850=0` and `q850=1`, exact `0` touches on BOTH `q898` and `q899`, exact `131 T/pt` (`+0 T`).
+  3. **Module 3 (Word-68 Cross-Region-4 Parking, `206,024,599`)**: 27-op parking of BOTH `(q898, q899)` into untouched `word 68 (q821, q822)` in `L_mat` basis before Region 4 -> ALL 8 Region 4 blocks **100% unmodified** (`q898=0, q899=0` verified across written corridor `[22,516,634..206,095,379)`!).
+  4. **Module 4 (`206,270,748..206,545,976`)**: Unpark `(q898, q899)`, delete all **40** CCXs in `C29` with lifted `z in {1875, 1022, 1197}` (`-40.000 T`) + exact `GF(2)` Dickson symplectic normal-form compression of the surviving 52-term quotient coset `rep=2315` (`{2315, 2805, 3494, 3672}`) to exact half-rank **48** (`52 -> 48`, **`-4.000 T`** more -> **`-44.000 T` exact!**), emitted directly into canonical quotient target `lt_canon = 2315` (`0` on both carried rows), with exact 0-T degree-2 ANF reconciliation for both `q898` and `q899`.
+
+### Official Verifier Receipts (`phase12_work/p12_pass8_ck2_qf16/receipts/`)
+
+| Draw | Status | Mean billed T | Max T | Value / Phase errors | Official Score | DQI Ratio | Notes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `smoke2048` (`--seed 2026122001`) | PASS | `303,679.708496` | 305,062 | `0 / 0` | `1,846,756,196,903.41` | — | First-try clean 2048 smoke (`-44.0 T` vs `pass6`) |
+| **`paired` (`--seed 2026122001`)** | **PASS** | **`303,680.150439`** | **305,062** | **`0 / 0`** | **`293,027,347,304.9091`** | **`83.403354058x`** | **`0/0`! New clean-room peak (`+0.04512x` vs FB14, `+0.01092x` vs PG6, `+0.00819x` vs `pass7_ck1`, only `5.77 T` from L16 with `-738` lower static T!)** |
+| `salt0` (empty salt) | PASS | `303,680.065742` | 305,062 | `1 / 0` | `294,373,035,278.0847` | `83.022086476x` | Inherited 1 rare non-W1/W2 zero-denom error from 16-window `D5C16` parent (`0` phase errors; `-30.00 T` vs `pass7_ck1`) |
+| `salt1` (`handoff-s35-20261124`) | PASS | `303,680.016758` | 305,062 | `1 / 0` | `294,372,987,794.9576` | `83.022099867x` | Inherited 1 rare non-W1/W2 zero-denom error from 16-window `D5C16` parent (`0` phase errors; `-29.92 T` vs `pass7_ck1`) |
+
+**Total verified shots on `p12_pass8_ck2_qf16`: `307,200` official shots, `0 / 307,200` phase errors.** Next push (`p12_pass9`): (1) guard the 3 remaining unguarded exchange windows (`16 -> 19` windows, `+9 T` static) to achieve **all-3-draw `0/0`**, AND (2) upgrade the four `99/84` conditional dynamic waves (`R32`, `R45`, `R49`, `R56`: up to `-30.0 T/shot` dynamic) to break past Coolin `L16` (`83.40494x`, `303,674.38 T`) toward **`83.409x+` (`~303,659 T`)** with 100% all-3-draw `0/0`!
+
 ## Verified Isolated Candidate #4: `phase12_work/p12_pass7_ck1` (`-343 T` vs Phase 10 — `83.395173x` `salt1` `0/0` & `83.395160x` `paired` `0/0`!)
 
 - **KMB SHA-256**: `40825dc422d024fed2063d59459b2dca96455673fe7703f952a94bd8e2e77c90`
