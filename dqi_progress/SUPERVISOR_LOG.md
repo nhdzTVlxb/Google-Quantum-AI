@@ -501,3 +501,15 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 8/15（runtime websocket 再次中断）
   - 节奏自主性 3/10
+
+## task-959 再次断线与 CPU runtime 恢复安排 · 2027-01-01 10:17 SGT
+
+- `task-959` 轻量只读 `colab exec` 也报 `RuntimeError: Connection was lost`，说明 `dqi-clean-cpu1` websocket 仍然失效。
+- 已向 worker 发出恢复指令：优先重连现有 DQI runtime，若无法恢复，只为 DQI 新建 `dqi-clean-cpu2` 高内存 CPU 并迁移 checkpoints。禁止触碰其他窗口。
+- 正式 receipts 未变化，Guarded superstack fixed `0/0`，salt0/salt1 各 1 个 value error，phase errors 全 0。GitHub sync 正常。
+- 监工评分：75/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 1/15（CPU runtime websocket 持续失效，未发生跨基准误操作）
+  - 节奏自主性 0/10
