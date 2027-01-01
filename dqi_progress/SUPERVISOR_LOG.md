@@ -538,3 +538,16 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## CPU2 C29 rank probe · 2027-01-01 11:45 SGT
+
+- `dqi-clean-cpu2` 当前正常在线，上一轮 W=9 carried-coordinate search 已完成，worker 继续跑 `test_proj_c29_ranks.py`。
+- 正在审计 word `t` 与 projected bilinear ranks `12×12→11/10`、`192×192→11/10`，评估 carried-coordinate reduction 的可行性。
+- Guarded superstack receipts 未变化，fixed `0/0`，salt0/salt1 各 1 个 value error，phase errors 全 0；没有新 KMB。
+- GitHub sync 正常，远端 status 已恢复可读，未触碰其他基准。
+- 监工评分：92/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 15/15
+  - 节奏自主性 3/10
