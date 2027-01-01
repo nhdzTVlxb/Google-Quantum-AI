@@ -513,3 +513,16 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 1/15（CPU runtime websocket 持续失效，未发生跨基准误操作）
   - 节奏自主性 0/10
+
+## CPU2 恢复与 carry scan · 2027-01-01 10:46 SGT
+
+- worker 已从失效的 `dqi-clean-cpu1` 迁移到新建的 `dqi-clean-cpu2`（8-vCPU High-RAM），安全引导、工具包、M4 checkpoints 和 `cpu_km_fg` 编译均完成。
+- 当前正在测量 313-point scan 的单点 131-T ancilla 峰值、scan 前后 HMR 字与 k-coordinate carry 空间，目标评估 `-100 T` 至 `-681 T` 的共享 carry 上限。
+- GPU slot 仍被 `chem-clean-a3-l4` 占用，worker 未触碰；正式 guarded receipts 未变化。
+- GitHub 同步正常，最新恢复进度已推送。
+- 监工评分：90/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 13/15
+  - 节奏自主性 3/10
