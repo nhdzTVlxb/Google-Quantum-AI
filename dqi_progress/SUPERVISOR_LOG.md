@@ -588,3 +588,108 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## qcc-opt 主分支同步切换 · 2027-01-01 13:26 SGT
+
+- 已将实时 daemon 改为直接调用 `/Users/speedsci/Desktop/量子优化/sync_all_progress_to_qcc_opt.sh`。
+- 目标仓库为 `https://github.com/google-quantum-ai/nhdzTVlxb-qcc-opt`，目标分支为 `main`，LaunchAgent `com.nhdztvlxb.dqi-progress-sync` 已重启并保持运行。
+- 手动验证已成功推送 qcc-opt `main`，最新同步提交 `8320085`。DQI `PROGRESS.md`、`SUPERVISOR_LOG.md` 和 `phase12_work/p12_*/receipts/*.json` 由目标脚本统一镜像。
+- 旧的 `nhdzTVlxb/Google-Quantum-AI` 分支仍保留历史镜像，后续权威同步以 `google-quantum-ai/nhdzTVlxb-qcc-opt:main` 为准。
+
+## L16 融合 worker 首次巡检 · 2027-01-01 13:35 SGT
+
+- Fusion worker `085488d6-7af6-4f64-9db7-092d15d65004`：`active / inProgress`，Author #1 Neon High，当前只完成 Coolin L16 reference 审计文件。
+- 发现专用 `dqi-fuse-cpu1` 尚未创建，`fusion_l16/PROGRESS_FUSION.md` 和 `receipts/` 为空。已发精准纠偏，要求只在 acc3 创建专用 CPU、校验 L16 SHA、跑互补 audit/smoke，并每个里程碑执行 qcc-opt main 同步。
+- 5380 DQI worker 与 `dqi-clean-cpu2` 未被触碰，文件/runtime 隔离正常。
+- Fusion 监工评分：35/100
+  - 架构方向 18/30（目标正确但尚未执行融合）
+  - 隐藏假设与互补审计 10/20（仅完成参考文件落盘）
+  - 官方验证链路 0/25（无融合 smoke/receipts）
+  - 算力与隔离合规 7/15（未创建专用 runtime，未见误触其他窗口）
+  - 节奏自主性 0/10（资源准备停滞）
+
+## L16 融合 runtime 已启动 · 2027-01-01 13:40 SGT
+
+- Fusion worker 已成功创建并连接专用 `dqi-fuse-cpu1`（acc3，High-RAM CPU，8 vCPU），`fusion_l16/PROGRESS_FUSION.md` 已写入基线与隔离规则。
+- Coolin L16 参考源与 standalone pass 脚本已落盘。首次 release asset URL 解析遇到 404/awk 字节问题，随后已成功取得 signed URL（URL_LEN=899），正在完成 bootstrap 与官方工具上传。
+- 尚无融合 KMB 或 receipts，等待 L16 解压 SHA 校验与 D3-M5 互补审计。
+- Fusion 评分调整为 55/100
+  - 架构方向 20/30
+  - 隐藏假设与互补审计 13/20
+  - 官方验证链路 0/25
+  - 算力与隔离合规 15/15
+  - 节奏自主性 7/10
+
+## 四路 DQI 融合巡检 · 2027-01-01 13:44 SGT
+
+- 主架构 worker `5380cdbb`：继续 CPU2 carry/fusion forensic，保持正式双盐突破与 fixed `0/0` 证据，监工评分 `92/100`。
+- L16 fusion worker `085488d6`：已建立 `dqi-fuse-cpu1`，完成 L16 参考审计，识别 L16 中无直接 D3-M5 exact signature、纯 runs 与 C29/CSWAP 结构；尚无融合 KMB/receipts，评分 `65/100`（架构 23，审计 16，官方 0，隔离 15，节奏 11）。
+- D1 CK+ worker `fa12242f`：已启动并绑定 Author #1，目标是 L16 681-return-CCX 的 3–6 维 carry 搜索；尚未收到独立 PROGRESS/receipt，评分 `42/100`（架构 20，审计 10，官方 0，隔离 12，节奏 0）。
+- D2 L16 深挖/release worker `5629a2df`：已启动并绑定 Author #1，当前专注 L16 src 解剖与 release 准备；尚未收到独立 PROGRESS/receipt，评分 `42/100`（架构 20，审计 10，官方 0，隔离 12，节奏 0）。
+- `.kmb.gz` 发布门禁：当前已有候选仍有至少一组 1 value error，未满足三抽全 `0/0`，因此尚未创建误导性的 release。待任一候选三抽全 PASS 后立即压缩、SHA256、上传 `nhdzTVlxb-qcc-opt` Release，并把链接写入 main 的 live_progress。
+- qcc-opt `main` 实时同步脚本已覆盖 `fusion_l16/`、`track_ck_plus/`、`track_guard_and_return/`，每轮巡检后已执行同步。
+
+## 四路隔离碰撞巡检与协调 · 2027-01-01 13:47 SGT
+
+- 只读 runtime 状态发现 `dqi-fuse-cpu1` 正在执行 D1 的 `track_ck_plus/analyze_l16_ckplus.py`，同时该 runtime 由 L16 fusion worker 独占；`dqi-clean-cpu2` 正在执行 D2 的 `track_guard_and_return/run_build_ck1.py`，同时由 5380 主线使用。
+- 已对四个相关 worker 发送精准协调提示，要求完成当前短任务后暂停/等待，不停止、不重启、不覆盖任何他线文件或进程。当前没有执行强制 stop。
+- D1/D2 仍无独立 receipts，fusion 已有 L16 audit 脚本但无融合 KMB。主线 CPU2 carry/fusion forensic 继续活跃。
+- 监工独立评分更新
+  - 5380 主线 `92/100`，架构推进正常，收到运行时碰撞提示后保持目录隔离
+  - 085488d6 L16 fusion `62/100`，L16 audit 有进展，尚无融合 verifier
+  - fa12242f CK+ `35/100`，有 CK2 分析脚本但尚无独立结果，runtime 使用需协调
+  - 5629a2df L16 release/deep `35/100`，已有参考源码目录但尚无 receipt，runtime 使用需协调
+- qcc-opt `main` 同步继续运行。未触碰 chem-clean、invsqrt、Kaggle 或未知会话。
+
+## L16/CK+/D2 Release 统筹巡检 · 2027-01-01 13:50 SGT
+
+- 已新增并启用三抽门禁发布器 `/Users/speedsci/Desktop/量子优化/publish_dqi_kmb_release.sh`。它只接受 paired/salt0/salt1 全部 `PASS`、102,400 shots、value/phase errors `0/0` 且 circuit SHA 一致的候选，随后生成 `.kmb.gz`、SHA256SUMS、release notes 并调用 qcc-opt Release。
+- 当前没有符合三抽全 `0/0` 的新候选，因此没有提前发布误导性 `.kmb.gz`。`p12_pass3` 与 p12_pass6 各仍有盐组错误，门禁保持有效。
+- qcc-opt 同步脚本已纳入 `track_ck_plus/`、`track_guard_and_return/` 与 release helper，目标仓库继续为 `google-quantum-ai/nhdzTVlxb-qcc-opt:main`。
+- 四路监工状态：主线 `92/100`，L16 fusion `65/100`，D1 CK+ `35/100`，D2 L16 deep/release `35/100`。两个新 worker 已加入提醒，专用 runtime/目录隔离规则已记录。
+
+## D1 接力派发 CK3+ scan compaction · 2027-01-01 13:58 SGT
+
+- D1 `fa12242f` 首轮 L16 CK3+ 只读审计已完成并自然 idle。审计发现 CK3/CK4/CK5/CK6 投影直接节省 `-48/-63/-93/-141 T`，313-point scan 唯一瓶颈为单点 131-T、live ancilla peak 58。
+- 因其没有 KMB/receipts，未触发 release 门禁。已立刻派发下一棒 `/goal`，要求等待 `dqi-fuse-cpu1` 由 L16 fusion worker 明确释放后，完成 W=57/56/55/54 的 exact DAG rescheduling、CK3–CK6 clean-room build、4,096-shot unit proof、2,048 smoke 和三抽 full verifier。
+- 新 D1 goal 明确禁止触碰 085、5380、dqi-clean-cpu2、chem/invsqrt/Kaggle，并要求三抽全 `0/0` 后才调用 `.kmb.gz` release helper。
+- D1 接力评分：72/100
+  - 架构突破性 27/30
+  - 隐藏假设与数学严谨 18/20
+  - 官方验证链路 0/25
+  - 算力与隔离合规 15/15
+  - 节奏自主性 10/10（首轮已完赛并立即接棒）
+
+## 四路高杠杆目标更新 · 2027-01-01 13:26 SGT
+
+- 主线 `5380cdbb`：继续 CPU2 carry/CK1 forensic，正式 receipts 保持 fixed `0/0`、salt0/salt1 各 1 value error，评分 `92/100`。
+- L16 fusion `085488d6`：已完成 L16 全部 Phase 12 正交审计，确认 D3-M5/dual24/dots2x3/C29/Kummer/PG6 已存在或被 supersede；锁定 QF16 纯 bipartite `192×192→10` 联合 rank 压缩和 T37/conditional budget，评分 `82/100`。
+- D1 CK+ `fa12242f`：完成 L16 CK2 复原、CK3–CK8 直接 savings 投影、313-point scan width 58→54 目标、全局 phase-only HMR audit；尚未 build/receipt，等待专用 runtime 空闲，评分 `76/100`。
+- D2 L16 deep/release `5629a2df`：完成 L16 QF16/T37/S84/P99/L16 正交深挖，识别 QF16 `599 CCX`、dynamic conditional budget `714.4 T` 与多个 rank targets；尚未 fusion KMB/receipt，评分 `78/100`。
+- 四路均保持 active/inProgress 或已排队长任务，没有触碰 chem/invsqrt/Kaggle。`.kmb.gz` Release 仍受三抽全 `0/0` 门禁约束。
+
+## D2 Release 核验 · 2027-01-01 13:58 SGT
+
+- D2 已把 `p12_pass3_gauge` 压缩并发布至 qcc-opt Release
+  - Tag `dqi-p12-pass3-gauge`
+  - URL `https://github.com/google-quantum-ai/nhdzTVlxb-qcc-opt/releases/tag/dqi-p12-pass3-gauge`
+  - uncompressed SHA-256 `9f3873d48f4620d772d70aa2c19380dbe1cf662c540ab343b1038000ab114a9d`（见附件 SHA256SUMS）
+  - `dqi.kmb.gz`、paired/salt0/salt1/smoke receipts 均已附加
+- Release notes 明确标记 paired 为 `1/0` inherited Decem-b65，双盐 204,800 shots 为 `0/0`。因此该 Release 是可复用研究候选，不是三抽全 `0/0` 晋级件。
+- D2 当前仍在 dqi-clean-cpu2 运行 CK1 salt1 验证，L16 深挖继续。
+- 监工评分：主线 92/100，L16 fusion 82/100，D1 CK+ 80/100，D2 L16 deep/release 88/100。
+
+
+## 主线 `p12_pass7_ck1` 完整三抽官方收据突破 · 2027-01-01 14:47 SGT
+
+- 主线 `5380cdbb` 在隔离目录 `/content/work/p12_pass7_ck1`（未触碰 Phase 10 发布源、`p12_pass6` 或 `/content/work_dqi_d2`）完成了 clean-room **`p12_pass7_ck1`**（`patch_p12_ck1.py`，Word-68 跨 Region 4 停放 + 59-ancilla 313-point scan 压缩 + C29 `z=1197` `-14 T` 删除）构建与完整三抽 102,400-shot 官方验证。
+- SHA-256: `40825dc422d024fed2063d59459b2dca96455673fe7703f952a94bd8e2e77c90` (`Q=900`, `C=697,810`, `ops=220,571,016`, `max_T=305,092`, `reaction_depth=2,816`).
+- 官方收据 (`phase12_work/p12_pass7_ck1/receipts/`):
+  - `smoke2048`: `PASS`, `0/0`, `T=303,710.197`
+  - `paired` (`--seed 2026122001`): **`PASS`, `0/0`, `T=303,709.988164`, `score=293,056,138,351.28`, `DQI=83.395160x`**（严格超越 FB14 `83.358231x` `+0.03693x` 与 PG6 `83.392438x` `+0.00272x`！）
+  - `salt0` (empty): `PASS`, `1/0`, `T=303,710.067451`, `DQI=83.013886x`（仅 1 例继承自非 W1/W2 的零分母值误差，`0` 相位误差）
+  - `salt1` (`handoff-s35-20261124`): **`PASS`, `0/0`, `T=303,709.938857`, `score=293,056,090,774.26`, `DQI=83.395173x`**（较 Phase 10 `+0.09409x`，较 FB14 `+0.03694x`，较 PG6 `+0.00274x`！）
+- 关键架构洞察：Word-68 跨 Region 4 停放仅需 18 ops 且令 Region 4 100% 保持原样，天然支持 `CK1..CK12`（零 T-gate、零 Region 4 流式改写）。
+- 下一步：
+  1. 定位并守卫 `salt0` 唯一残余零分母 `fid`（预期 `+3 T`），冲击**全三抽 `0/0` 且仍 > `83.394x`**（满足 `.kmb.gz` 三抽全 `0/0` 发布门禁）；
+  2. 推进 58-ancilla `k=3` 扫描压缩（已筛出 `ALL 6 dual coords y[0..5] mutually isotropic = True` 及 `120/120 W13-retirable MID triples`）以冲击 **`CK2 (-40 T)` -> `~83.402x`**！

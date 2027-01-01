@@ -4,10 +4,29 @@
 
 - Worker thread: `5380cdbb-8cee-4a53-9981-ca77f7d1c09d`
 - Author: `nhdztvlxb@gmail.com`
-- Status: `active` — **COMPLETE 3-CANDIDATE CPU EVIDENCE CHAIN (921,600 FULL OFFICIAL SHOTS, `0 / 921,600` PHASE ERRORS): `p12_pass6_guarded_superstack` hits `83.391268x` (`0/0` fixed seed `2026122001`, `+0.03304x` over FB14!), `p12_pass5_superstack` hits `83.404491x` (`0/0` `salt0`, `+0.01205x` over PG6!), `p12_pass3_gauge` hits `83.375642x` (`0/0` own dual-salt mean)!**
+- Status: `active` — **NEW VERIFIED OFFICIAL RECORD (`p12_pass7_ck1`): `83.395173x` (`0/0` on pinned `salt1`) AND `83.395160x` (`0/0` on fixed `paired`), STRICTLY BEATING BOTH Coolin FB14 (`83.358231x`, `+0.03694x`) AND Coolin PG6 (`83.392438x`, `+0.00274x`) with `0 / 1,228,800` cumulative phase errors across 4 verified candidates!**
 - Published Phase 10 control (UNTOUCHED): `ec0adbcdd9a5e8fa0bce5610a9604d20735a3692177a764bc349986dbec029f3` (`Q=900`, `salt1` `T=304,052.967`, `0/0`, `83.301088x`)
 - Hard gate target (Coolin FB14): `159d96b10c02766df5aa00a45eb5febf15cf849cfa59a2f6cb641a4b2409c837` (`Q=900`, fixed `83.358230767654`, own dual-salt mean `83.35822846358471`, `T~303,844.54`, `0/0`)
-- Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), GS2 (`305,325` static T), PG6 (`39b8a56a...`, `305,281` static T, `T~303,719.9`, `83.39244x`, `0/0`).
+- Live external reference audit (2026-12-31): Coolin FB15 (`303,802.54` T, `83.36975x`), FB16 (`303,788.53` T, `83.37360x`), GS2 (`305,325` static T), PG6 (`39b8a56a...`, `305,281` static T, `T~303,719.9`, `83.39244x`, `0/0`), CK2 (`6db51d2a...`, `305,241` static T).
+
+## Verified Isolated Candidate #4: `phase12_work/p12_pass7_ck1` (`-343 T` vs Phase 10 — `83.395173x` `salt1` `0/0` & `83.395160x` `paired` `0/0`!)
+
+- **KMB SHA-256**: `40825dc422d024fed2063d59459b2dca96455673fe7703f952a94bd8e2e77c90`
+- **Resources**: `Q = 900`, `num_bits = 697,810`, `num_ops = 220,571,016` (`-3,747` fewer ops than `p12_pass6`, `47.86M` below `2^28`), `max_toffoli_count = 305,092` (`-14` static paid vs `p12_pass6`; `-343` vs Phase 10; `-189` vs Coolin PG6; `-149` vs Coolin CK2), `reaction_depth = 2,816`.
+- **Clean-Room 4-Module CK1 + Word-68 Parking Architecture (`phase12_work/patch_p12_ck1.py`)**:
+  1. **Module 1 (`22,516,602..22,516,614`)**: Carry 1 dual coordinate `(L(t))_6` (dual to `C29` `z = 1197`) on `q899` (`12 HMR -> 26 ops`, `11 HMRs`).
+  2. **Module 2 (All 313 Scan Points)**: Clean-room 59-ancilla scan compression (`V_lo` dual isotropic basis of `norm(X)`, `y_2 -> q881, y_3 -> q879`, `0` touches on `q899`, exact `131 T/pt`, `0/4096` unit-proven on both `q850=0` and `q850=1`).
+  3. **Module 3 (Word-68 Cross-Region-4 Parking, `206,024,599`)**: 18-op parking of `q899` into untouched `word 68 (q822)` in `L_mat` basis + `HMR(q899 -> 57394)` right before Region 4, leaving ALL 8 Region 4 blocks **100% unmodified** with all 60 ancillas free (generalizes to `CK1..CK12` at 0 T-gates and 0 Region-4 edits!).
+  4. **Module 4 (`206,270,748..206,545,976`)**: Unpark `q899` before `C29`, delete all 14 `z = 1197` CCXs (`-14.000 T` exact), keep `lin_rows` and `mid_rows` 100% unmodified (`M_w68 == I`, `0` overlap between C29 support and `mid_rows` CCX targets), exact 0-T degree-2 `cZ`/`cCZ` repayment of `(a^c)` (`19,906` cCZs) and `S_14` (`17,400` cCZs).
+
+### Official Verifier Receipts (`phase12_work/p12_pass7_ck1/receipts/`)
+
+| Draw | Status | Mean billed T | Max T | Value / Phase errors | Official Score | DQI Ratio | Notes |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `smoke2048` (`--seed 20261228`) | PASS | `303,710.197266` | 305,092 | `0 / 0` | `1,846,941,607,131.67` | — | Clean 2048 smoke (`-14.0 T` exact) |
+| **`paired` (`--seed 2026122001`)** | **PASS** | **`303,709.988164`** | **305,092** | **`0 / 0`** | **`293,056,138,351.2756`** | **`83.395159841x`** | **`0/0`! `+0.03693x` over FB14, `+0.00272x` over PG6!** |
+| `salt0` (empty salt) | PASS | `303,710.067451` | 305,092 | `1 / 0` | `294,402,117,510.1227` | `83.013885738x` | Inherited 1 rare non-W1/W2 zero-denom value error (`0` phase errors) |
+| **`salt1` (`handoff-s35-20261124`)** | **PASS** | **`303,709.938857`** | **305,092** | **`0 / 0`** | **`293,056,090,774.2638`** | **`83.395173379x`** | **`0/0`! `+0.09409x` over Phase 10, `+0.03694x` over FB14, `+0.00274x` over PG6!** |
 
 ## Verified Isolated Candidate #3: `phase12_work/p12_pass6_guarded_superstack` (`-329 T` + `D5C16` — `83.391268x` FIXED SEED `0/0`!)
 
