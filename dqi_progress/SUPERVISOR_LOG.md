@@ -451,3 +451,15 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## 定时巡检与异常恢复 · 2027-01-01 08:46 SGT
+
+- Worker 状态仍显示 `active / inProgress`，但 transcript 自 23:35 后没有新 progress，最后后台任务 `task-937` 明确报 `RuntimeError: Connection was lost`。
+- 该状态已超过数小时，属于 VM/websocket 异常或 worker 卡住，不是正常长验证。已发送精准恢复指令，要求只读检查 `dqi-clean-cpu1` checkpoints，恢复专属 runtime 后继续未完成 forensic，不重复发布源实验。
+- 现有正式 receipts 未变化：guarded superstack fixed `0/0`，salt0/salt1 各 1 个 inherited value error，phase errors 全 0。GitHub sync daemon 正常运行。
+- 监工评分：78/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 4/15（runtime 状态异常，未判定跨基准误操作）
+  - 节奏自主性 0/10（长时间无进展）
