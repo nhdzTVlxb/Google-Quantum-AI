@@ -489,3 +489,15 @@ Worker 目标：独立顶层 Gemini Neon High `/goal` 会话
   - 官方验证链路 24/25
   - 算力与跨基准安全合规 15/15
   - 节奏自主性 3/10
+
+## 定时巡检与 task-953 恢复 · 2027-01-01 09:46 SGT
+
+- Worker `active / inProgress`，但 `task-953` 明确报 `RuntimeError: Connection was lost`，自上一份 PROGRESS 后没有新进展。
+- 已发送精准恢复指令，要求只读检查并恢复 `dqi-clean-cpu1`，重跑未完成 anchor/tensor 读取，不重复 build，不接触其他基准。
+- 现有 guarded superstack receipts 仍未变化，fixed `0/0`，salt0/salt1 各 1 个 value error，phase errors 全 0。GitHub sync 正常。
+- 监工评分：85/100
+  - 架构突破性 30/30
+  - 隐藏假设与数学严谨 20/20
+  - 官方验证链路 24/25
+  - 算力与跨基准安全合规 8/15（runtime websocket 再次中断）
+  - 节奏自主性 3/10
